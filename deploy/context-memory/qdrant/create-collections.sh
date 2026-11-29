@@ -35,6 +35,12 @@ create "security_memory"
 for f in tenant team app weakness_id kind memory_id; do index "security_memory" "$f" "keyword"; done
 index "security_memory" "promoted" "bool"
 
+create "security_action"
+for f in tenant team app kind subjects actor; do index "security_action" "$f" "keyword"; done
+
+create "security_pack_item"
+for f in pack_id family role kind tool frameworks; do index "security_pack_item" "$f" "keyword"; done
+
 create "engagement_context"
 for f in tenant team app engagement_id; do index "engagement_context" "$f" "keyword"; done
 
