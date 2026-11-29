@@ -1,5 +1,6 @@
-# Context & Memory data layer — the stores the AsterVault MCP server reads.
-# No application server here: we provide the MCP server; this brings up only the stores you own.
+# Context and memory. Postgres, Qdrant, the free context server, and the adk_runbooks seed.
+# The stores and the rows stay with you. The server is python -m astervault.context_server.
+# Build context is the sibling astervault checkout (../../../astervault from this directory).
 #   cp .env.example .env && docker compose up -d
 services:
   postgres:
@@ -45,6 +46,79 @@ services:
       - ./qdrant:/qdrant-init:ro
     entrypoint: ["sh", "/qdrant-init/create-collections.sh"]
     restart: "no"
+
+  # Sweep expired scratch rows. pg_cron is optional. This timer calls the same function.
+  purge:
+    image: postgres:16.4
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGUSER: ${POSTGRES_USER:-asterguard}
+      PGDATABASE: ${POSTGRES_DB:-asterguard}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      PURGE_INTERVAL_SECONDS: ${PURGE_INTERVAL_SECONDS:-900}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          psql -v ON_ERROR_STOP=1 -c "SELECT purge_expired_working_memory();"
+          sleep "$$PURGE_INTERVAL_SECONDS"
+        done
+    restart: unless-stopped
+
+  # Load the MIT adk_runbooks fixture into security_pack_item. SecOpsAgentKit stays disabled.
+  seed:
+    build:
+      context: ../../../astervault
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant-init:
+        condition: service_completed_successfully
+    environment:
+      ASTERVAULT_DATABASE_URL: postgresql://${POSTGRES_USER:-asterguard}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-asterguard}
+      ASTERVAULT_PACKS_QDRANT_URL: http://qdrant:6333
+      # Team-recall + curated-pack vectors read THIS var (not PACKS). Without it the seeder writes
+      # no vectors and recall stays lexical. A key is required to embed; absent, it degrades to lexical.
+      ASTERVAULT_RECALL_QDRANT_URL: http://qdrant:6333
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      ASTERVAULT_LLM_API_KEY: ${ASTERVAULT_LLM_API_KEY:-}
+    volumes:
+      - ./seed/adk_runbooks:/seed:ro
+    entrypoint: ["python", "-m", "astervault.seeding"]
+    command: ["--source", "adk_runbooks", "--checkout", "/seed"]
+    restart: "no"
+
+  context-server:
+    build:
+      context: ../../../astervault
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant-init:
+        condition: service_completed_successfully
+      seed:
+        condition: service_completed_successfully
+    environment:
+      ASTERVAULT_DATABASE_URL: postgresql://${POSTGRES_USER:-asterguard}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-asterguard}
+      ASTERVAULT_PACKS_QDRANT_URL: http://qdrant:6333
+      # Semantic recall reads RECALL (not PACKS); a key enables embeddings; the worker runs on the
+      # interval. Leave the key empty for a lexical-only self-host install.
+      ASTERVAULT_RECALL_QDRANT_URL: http://qdrant:6333
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      ASTERVAULT_LLM_API_KEY: ${ASTERVAULT_LLM_API_KEY:-}
+      ASTERVAULT_ENRICH_INTERVAL: ${ASTERVAULT_ENRICH_INTERVAL:-300}
+      ASTERVAULT_PORT: ${ASTERVAULT_PORT:-8090}
+      ASTERVAULT_JWT_PUBLIC_KEY: ${ASTERVAULT_JWT_PUBLIC_KEY:-}
+    ports:
+      - "${ASTERVAULT_PORT:-8090}:8090"
+    entrypoint: ["python", "-m", "astervault.context_server"]
+    restart: unless-stopped
 
 volumes:
   pgdata:

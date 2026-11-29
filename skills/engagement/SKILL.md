@@ -55,7 +55,8 @@ Event kinds (one schema, typed `kind`): `run_started` · `run_ended` · `scan_co
 - **`open(target, scope)`** — create or resume the engagement; load `context.json` + `events.jsonl`, and
   `memory.recall` the structural state from the knowledge store to merge. In **connected mode**
   (`ASTERVAULT_MCP_URL` set), first ensure the org's ARS token via `ars-token` so the run's metered
-  scan/run calls are authorized and attributed. Returns the current context.
+  scan/run calls are authorized and attributed. Returns the current context. (Gateway facades:
+  `context.open` / `context.resolve` is open-or-get; `engagement.resume` resumes an existing engagement.)
 - **`append(event)`** — write one typed event to `events.jsonl` and re-fold `context.json`.
 - **`context()`** — the current folded context a run starts from.
 - **`baseline()`** — the reference state for delta decisions (what `pr-gate` calls "new vs backlog"):

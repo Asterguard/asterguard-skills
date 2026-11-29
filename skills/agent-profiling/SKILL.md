@@ -46,6 +46,10 @@ is what makes the integrity/confidentiality flows meaningful for an agent.
 - information-flow — consumes agents, tools, authority edges
 - weakness-graph — over-privilege / excessive-agency weaknesses attach to these nodes
 - behavioral-redteam — tools + boundaries seed the attack suites
+- **`assets.search` (connected)** — once the graph is captured to the context server, query it:
+  `assets.search(reachable_from=<resource>)` answers *which agents can reach a sensitive resource*, and
+  `assets.search(type=tool|identity|resource)` lists the surface — the deterministic, tenant-scoped
+  complement to semantic recall.
 
 ## References
 
