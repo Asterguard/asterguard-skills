@@ -17,8 +17,11 @@ task so the agent doesn't re-learn what's already settled.
 
 ## Core Concepts
 
-- **Two sources, one gateway:** `knowledge.*` (apps/weaknesses/controls/graph + approved patterns) and
-  `memory.recall` (prior decisions, findings, fixes, reviews, waivers). Both tenant/team-scoped.
+- **Three sources, one gateway, source-tagged:** `knowledge.*` (apps/weaknesses/controls/graph +
+  approved patterns), `memory.recall` (prior decisions/findings/fixes/reviews/waivers + documented
+  actions), and `knowledge.recall_packs` (curated runbooks/playbooks/personas — shared, cross-tenant).
+  Results carry a **precedence**: *tenant overlay › team recall › curated packs › SSOT* — what **we**
+  decided beats what **we** did beats how the field handles it beats the canonical fact.
 - **Just-in-time, not a dump:** pull the handful of records relevant to the current context and
   reference them — never stuff the whole corpus into the window.
 - **Scoped:** by app / team / weakness / topic, so recall is precise, not noise.
@@ -30,8 +33,12 @@ task so the agent doesn't re-learn what's already settled.
    PII we required tokenization; `CVE-2026-X` was waived because …"). Each carries provenance.
 3. `knowledge.patterns(context)` → the approved patterns to follow (how the org does auth, egress, data
    handling for this situation).
-4. `knowledge.query(...)` for specific facts: the control that mitigates a weakness, the app's graph.
-5. Surface a short, relevant brief that steers the work, citing provenance (session/PR/commit).
+4. `knowledge.recall_packs(query / family / role)` → curated runbooks, playbooks and personas for this
+   kind of situation — *how the field handles it*. Especially valuable on a cold app with no prior of our
+   own (day-zero context); ranked **below** our own memory, and advisory, never authoritative.
+5. `knowledge.query(...)` for specific facts: the control that mitigates a weakness, the app's graph.
+6. Surface a short, relevant brief that steers the work, citing provenance (session/PR/commit) and
+   **tagging each item's source** so the reader knows *we decided* vs *we did* vs *the field suggests*.
 
 ## Practical Guidance
 
@@ -46,7 +53,7 @@ task so the agent doesn't re-learn what's already settled.
 - every skill — recall seeds the work (the approved pattern, the prior fix)
 - memory-capture — the counterpart that wrote these records
 - security-engineer — recall is the first step of the pipeline, before scanning
-- AsterVault `knowledge.query` / `knowledge.patterns` / `memory.recall`
+- AsterVault `knowledge.query` / `knowledge.patterns` / `memory.recall` / `knowledge.recall_packs`
 - **Backend (gateway-side):** recall reads from whichever store the gateway is wired to — **SQLite**
   (single box) or **Postgres** (team-shared, durable). The skill is identical either way; see
   `../../docs/MCP_WIRING.md`.

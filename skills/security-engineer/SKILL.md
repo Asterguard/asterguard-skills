@@ -30,9 +30,10 @@ there is no server call.
 ## The pipeline
 
 1. **Recall + scope.** First `knowledge-recall` pulls the common knowledge + prior memory for this
-   app/area (approved patterns, past findings/fixes/decisions/waivers) so the work starts informed.
-   Then decide source type: `code` (repo), `infra` (image/IaC), or `traffic` (live agent) — this picks
-   which collectors and graph skills run.
+   app/area (approved patterns, past findings/fixes/decisions/waivers, **plus curated runbooks/playbooks
+   for a cold app with no prior of our own**) so the work starts informed. Then decide source type:
+   `code` (repo), `infra` (image/IaC), or `traffic` (live agent) — this picks which collectors and graph
+   skills run.
 2. **Collect** — `local-scan` (SCA/IaC/secrets/AI-BOM on a repo or image) and/or `proxy-recon`
    (record a live agent). Bootstrap any missing collector first.
 3. **Build the architecture** — compose, writing into one graph:
@@ -58,7 +59,9 @@ there is no server call.
 8. **Report** — `risk-report` folds findings + graph + remediations into the attack-surface facets and
    emits an HTML Artifact.
 9. **Capture** — `memory-capture` writes the decisions, findings, fixes and waivers (with the *why*)
-   back to the team memory, so the next task on this app starts informed. The loop closes.
+   back to the team memory, and records the assessment as a **documented action** (`action.record`) — a
+   narrated exemplar of what was reviewed, what broke, and how it was closed — so the next task on this
+   app (or a similar one) recalls it as a worked example. The loop closes.
 
 ## Pack enrichment — read the target through its vendor packs
 
