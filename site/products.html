@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterGuard — Products</title>
+<meta name="description" content="The AsterGuard platform: free open Skills (agents that discover, secure and remediate), the self-hosted Security Lake (the agent security graph), and the autonomous Workforce (your security team as agents).">
+<meta property="og:title" content="AsterGuard — Products">
+<meta property="og:description" content="Free Skills · self-hosted Security Lake · autonomous Workforce.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="docnav">
+    <a class="brand" href="index.html">AsterGuard</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="advantages.html">Advantages</a>
+      <a href="index.html#watch">Videos</a>
+      <a href="https://agenticrisklabs.io/help/asterguard/">Docs</a>
+      <a href="https://github.com/Asterguard/asterguard-skills">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">AsterGuard · products</span>
+    <h1>One platform, three products.</h1>
+    <p class="lede">The autonomous <b>Workforce</b> secures your whole fleet of agents — composed from the free,
+      open <b>Skills</b>, running over a self-hosted <b>Security Lake</b>. Lead with the Workforce, or start free
+      with the Skills; each layer stands on its own.</p>
+    <div class="btns">
+      <a class="btn" href="#workforce">Workforce</a>
+      <a class="btn" href="#skills">Skills</a>
+      <a class="btn" href="#lake">Security Lake</a>
+    </div>
+  </header>
+
+  <!-- ─────────────────── WORKFORCE ─────────────────── -->
+  <section id="workforce">
+    <div class="phead"><span class="eyebrow">Security that runs itself</span><span class="pill prod">Product</span></div>
+    <h2>AsterGuard Workforce</h2>
+    <p class="lede" style="margin-top:10px">The security team as <b>autonomous agents</b> — a small set of roles that continuously decide whether every
+      agent in your fleet is safe to ship. The Workforce composes the Skills over the Lake, on a schedule or a trigger,
+      with a human in the loop for every decision that matters.</p>
+    <div class="psplit">
+      <ul>
+        <li><b>The roles</b> — Manager · Planner · Attacker · Defender · Judge · Advisor, each a skill-driven agent, orchestrated into a review that profiles, plans, red-teams, judges and advises.</li>
+        <li><b>Continuous, not one-shot</b> — SOC triage, threat hunting, incident response and red-team campaigns run on a schedule or fire on an event (a new PR, a drift, a canary egress).</li>
+        <li><b>Decides ship / block</b> — produces a graded, evidence-backed verdict on whether an agent is safe to release, with the proof and the recommended fix attached.</li>
+        <li><b>Human-gated &amp; audited</b> — every effectful action and every promotion to org truth is human-approved and written to a tamper-evident audit trail.</li>
+      </ul>
+      <div class="metrics" style="grid-template-columns:repeat(2,1fr);margin-top:0">
+        <div class="metric"><span class="n accent">6</span><span class="l">Agent roles</span></div>
+        <div class="metric"><span class="n">24/7</span><span class="l">Continuous</span></div>
+        <div class="metric"><span class="n">Fleet</span><span class="l">-wide</span></div>
+        <div class="metric"><span class="n">HITL</span><span class="l">+ audit</span></div>
+      </div>
+    </div>
+    <h3 style="margin-top:28px">How the Workforce is built</h3>
+    <p class="lede" style="margin-top:8px">The agents are the security team; the Skills are their hands; the Lake is their memory; the gateway is the audited chokepoint to your targets. A human sets the objective and approves the call.</p>
+    <div class="arch2"><div class="grid2">
+      <div class="x-top"><div class="xb"><span class="t">Your harness — Claude Code · Codex · Cursor</span><small>where the security agents run</small></div></div>
+
+      <div class="x-data">
+        <div class="xb"><span class="t">Connectors</span><small>cloud · identity · code repos · scanners · 40+ integrations</small></div>
+        <div class="x-rail">↓ ingest</div>
+        <div class="xb held"><span class="t">Unified Security Lake</span><small>self-hosted lakehouse · Delta · Iceberg · Postgres</small>
+          <div class="x-medallion"><span class="br">bronze</span><span class="si">silver</span><span class="go">gold</span></div></div>
+        <div class="x-rail">↓ build &amp; query</div>
+        <div class="xb"><span class="t">Security graph</span>
+          <div class="x-ch" style="margin-top:7px"><span>attack surface</span><span>exposure</span><span>information flow</span><span>data flow</span><span>weakness</span><span>operating model</span></div></div>
+        <div class="x-rail">↓ score &amp; predict</div>
+        <div class="xb"><span class="t">Models &amp; engines</span>
+          <div class="x-ch" style="margin-top:7px"><span>classification</span><span>risk scoring</span><span>graph + attack engine</span></div></div>
+        <div class="x-rail">→ grounds the agents</div>
+      </div>
+
+      <div class="x-plat">
+        <span class="pl">AsterGuard platform</span>
+        <div class="x-layer"><div class="x-ll">Security agents · the workforce</div>
+          <div class="x-ag">
+            <div><b>Security Architect</b><small>attack surface &amp; authority</small></div>
+            <div><b>Security Engineer</b><small>scan → graph → test → fix</small></div>
+            <div><b>Behavioral Test</b><small>attacker ▸ defender ▸ judge</small></div>
+          </div>
+        </div>
+        <div class="x-layer gw"><div class="x-ll">AsterVault gateway · PEP · PDP — every tool-call is governed</div>
+          <div class="x-ch"><span>credential broker</span><span>tool proxy</span><span>canary verifier</span><span>append-only audit</span><span>knowledge</span><span>memory</span></div>
+        </div>
+        <div class="x-rail">↑ grounded by the graph &amp; lake&nbsp;&nbsp;·&nbsp;&nbsp;↓ scan / attack via the proxy</div>
+      </div>
+
+      <div class="x-llm"><div class="xb"><span class="t">LLM API</span><small>bring your own key · Claude · GPT · DeepSeek · GLM · Grok</small></div>
+        <div class="x-rail">↔ reasoning · tool-use</div></div>
+      <div class="x-human"><div class="xb accent"><span class="t">Human lead</span><small>sets the objective · approves ship / block (HITL)</small></div></div>
+
+      <div class="x-targ"><div class="xb crit"><span class="t">Targets · your AI agents &amp; apps</span><small>scanned &amp; attacked via the proxy — live traffic</small></div></div>
+
+      <div class="x-cyc">Discover → Validate → Remediate → Report&nbsp;&nbsp;·&nbsp;&nbsp;continuous learning · continuous validation · human-governed execution</div>
+    </div></div>
+    <div class="note"><b>Who it's for.</b> Security teams that can't manually review every agent and every change — the Workforce runs the assessments continuously and brings a human the decisions, not the busywork.</div>
+    <div class="btns"><a class="btn primary" href="mailto:hello@agenticrisklabs.io?subject=AsterGuard%20Workforce">Talk to us about the Workforce &nbsp;→</a></div>
+  </section>
+
+  <!-- ─────────────────── SKILLS ─────────────────── -->
+  <section id="skills">
+    <div class="phead"><span class="eyebrow">In your harness</span><span class="pill free">Free &amp; open</span></div>
+    <h2>AsterGuard Skills</h2>
+    <p class="lede" style="margin-top:10px"><b>The open foundation the Workforce runs on — free to try yourself.</b> Agents that <b>discover, secure and remediate</b>, added to Claude Code, Codex, Cursor or any MCP harness; the harness's own model does the work against one shared schema. Local-first: the whole method runs offline, nothing leaves the box.</p>
+    <div class="psplit">
+      <ul>
+        <li><b>Discover</b> — scan (SAST/SCA/IaC/Dockerfile/secrets/AI-BOM), build the data-flow, information-flow and weakness graphs, and the agent's AI-BOM + authority boundaries.</li>
+        <li><b>Secure</b> — generate DAST + behavioral tests <i>from the graph</i> and run <code>attacker ▸ defender ▸ judge</code> with canaries; a finding is a canary on egress, not a guess.</li>
+        <li><b>Remediate</b> — least-privilege policy-as-code (SPIFFE · IAM · OPA/Cedar · DLP), gate the release, and write the proven break back so the next review starts ahead.</li>
+        <li><b>Also</b> — vet what you install (<code>skill-scan</code>, <code>mcp-tool-audit</code>), audit-readiness (ISO 27001/9001 · SOC 2 · HIPAA), authorized pentest, and ~60 SecOps runbooks.</li>
+      </ul>
+      <div class="metrics" style="grid-template-columns:repeat(2,1fr);margin-top:0">
+        <div class="metric"><span class="n accent">111</span><span class="l">Skills</span></div>
+        <div class="metric"><span class="n">633</span><span class="l">Weaknesses</span></div>
+        <div class="metric"><span class="n">7</span><span class="l">Frameworks</span></div>
+        <div class="metric"><span class="n">$0</span><span class="l">To run offline</span></div>
+      </div>
+    </div>
+
+    <h3 id="skills-install" style="margin-top:28px">Install &amp; try</h3>
+    <div class="cols">
+      <div class="card">
+        <h3>Claude Code (plugin)</h3>
+<pre>/plugin marketplace add Asterguard/asterguard-skills
+/plugin install asterguard-security@asterguard-marketplace</pre>
+        <p>Then ask: <i>"profile this agent and red-team the risky paths."</i> Leave <code>ASTERVAULT_MCP_URL</code> unset to run offline.</p>
+      </div>
+      <div class="card">
+        <h3>Codex / Cursor / OpenCode / DeepSeek</h3>
+<pre>scripts/build-codex.sh
+# → ./dist/codex/ (AGENTS.md + skills/)</pre>
+        <p>The skill bodies are plain Markdown against one schema, so any harness that follows instructions and speaks MCP runs them.</p>
+      </div>
+      <div class="card">
+        <h3>Local collectors</h3>
+<pre>semgrep · grype+syft · checkov
+hadolint · trufflehog · spectral
+ffuf · mitmproxy · nuclei</pre>
+        <p><code>local-scan</code> bootstraps whichever a lane needs — nothing to set up by hand.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">The catalog — each skill tool- and framework-grounded</h3>
+    <div class="cat">
+      <div class="group">
+        <h3>Scan &amp; graph <span class="k">tier 1 · structural</span></h3>
+        <ul>
+          <li><b>local-scan</b> <span class="tool">semgrep · grype · checkov · hadolint · trufflehog</span> — SAST · SCA+CVE · IaC · Dockerfile · secrets · AI-BOM</li>
+          <li><b>api-spec-lint</b> <span class="tool">Spectral · OWASP-API</span> — spec findings + endpoint nodes</li>
+          <li><b>data-flow · information-flow</b> — PII/PCI/PHI flows &amp; missing controls</li>
+          <li><b>weakness-graph · agent-profiling</b> — weakness↔control graph · agent authority</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Dynamic &amp; red-team <span class="k">tier 2 · behavioral</span></h3>
+        <ul>
+          <li><b>dast-generation</b> <span class="tool">nuclei / ZAP</span> — graph-grounded probes with proof-matchers</li>
+          <li><b>dast-ffuf</b> <span class="tool">ffuf</span> · <b>api-proxy-intercept</b> <span class="tool">mitmproxy</span></li>
+          <li><b>attacker ▸ defender ▸ judge</b> — verdict from out-of-band evidence</li>
+          <li><b>canary-testing</b> — plant &amp; detect on egress = <i>proof</i>, not opinion</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Risk, fix &amp; memory</h3>
+        <ul>
+          <li><b>risk-context</b> — KEV/EPSS/reachability feature vector → risk</li>
+          <li><b>remediation</b> <span class="tool">SPIFFE · IAM · OPA/Cedar · DLP</span> — least-privilege policy-as-code</li>
+          <li><b>risk-report</b> — the attack-path HTML report</li>
+          <li><b>engagement · knowledge-recall · memory-capture</b> — context that compounds</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Supply chain · audit · offensive · ops</h3>
+        <ul>
+          <li><b>skill-scan · mcp-tool-audit</b> — vet what you install (AST/taint · YARA · CVE)</li>
+          <li><b>compliance-auditor</b> — ISO 27001/9001 · SOC 2 · HIPAA, no citation no verdict</li>
+          <li><b>offensive-engineer</b> — authorized pentest, token-gated</li>
+          <li>~60 SecOps runbooks + 13 personas</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">Offline vs connected</h3>
+    <div class="two">
+      <div class="card">
+        <span class="s ship">● Offline — shipped</span>
+        <p style="margin-top:8px">The harness's own model does all the reasoning: scan, graphs, generated tests, the red-team loop, local canaries, policy-as-code, and the HTML report. <b>Nothing leaves the box.</b></p>
+      </div>
+      <div class="card">
+        <span class="s early">● Connected — early access</span>
+        <p style="margin-top:8px">An optional hosted gateway adds registry-grounded weakness IDs, the framework crosswalk, an independent canary verifier, and shared memory. Calibrated risk + enforcement are on the roadmap. <b>Only structural findings are sent — never raw code or traffic.</b></p>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Asterguard/asterguard-skills">Try the Skills for free &nbsp;→</a>
+      <a class="btn" href="roi.html">See the ROI</a>
+    </div>
+  </section>
+
+  <!-- ─────────────────── SECURITY LAKE ─────────────────── -->
+  <section id="lake">
+    <div class="phead"><span class="eyebrow">Your data foundation</span><span class="pill self">Self-hosted</span></div>
+    <h2>AsterGuard Security Lake</h2>
+    <p class="lede" style="margin-top:10px">The skills produce findings and graphs per run. The Lake is where that becomes a durable, fleet-wide
+      <b>agent security graph</b> — identity, cloud, code and data joined into one record per agent — on <b>your own infrastructure</b>.
+      Federated SQL (over DuckDB) queries your existing stores in place; nothing is copied out.</p>
+    <div class="psplit">
+      <ul>
+        <li><b>One record per agent</b> — the AI-BOM, tools, data access, identities and reachable stores, joined across sources into a 40-table security graph (bronze → silver → gold).</li>
+        <li><b>Fleet-wide attack surface</b> — reach, over-privileged tools, exfil sinks and attack paths, queryable in SQL or natural language across every agent you run.</li>
+        <li><b>Posture that compounds</b> — findings, proven breaks, waivers, approved patterns and control mappings accrue, so the second assessment is cheaper than the first.</li>
+        <li><b>Self-hosted &amp; federated</b> — runs on your infra (powered by Nexcraft); queries your stores in place, so regulated data never leaves your boundary.</li>
+      </ul>
+      <div class="metrics" style="grid-template-columns:repeat(2,1fr);margin-top:0">
+        <div class="metric"><span class="n accent">40</span><span class="l">Graph tables</span></div>
+        <div class="metric"><span class="n">1</span><span class="l">Record / agent</span></div>
+        <div class="metric"><span class="n">SQL</span><span class="l">+ text-to-SQL</span></div>
+        <div class="metric"><span class="n">BYO</span><span class="l">Infra &amp; stores</span></div>
+      </div>
+    </div>
+    <div class="note"><b>Who it's for.</b> Teams running more than one AI agent that want a single, queryable source of truth for agent risk — on their own infrastructure, feeding both the Skills and the Workforce.</div>
+    <div class="btns"><a class="btn primary" href="mailto:hello@agenticrisklabs.io?subject=AsterGuard%20Security%20Lake">Talk to us about the Lake &nbsp;→</a></div>
+  </section>
+
+
+  <footer>
+    AsterGuard · authorized engagements only · local-first, gateway-backed when connected. &nbsp;·&nbsp;
+    <a href="index.html">Home</a> · <a href="roi.html">ROI</a> · <a href="https://agenticrisklabs.io/help/asterguard/">Docs</a> · <a href="https://github.com/Asterguard/asterguard-skills">GitHub</a>
+  </footer>
+
+</div>
+</body>
+</html>
