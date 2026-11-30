@@ -50,6 +50,8 @@ field can travel to an endpoint or egress; 5) write into `./.asterguard/graph.js
 ## Integration
 
 - local-scan / proxy-recon / agent-profiling — sources of stores, movers, endpoints
+- api-spec-lint — contributes `endpoint` nodes from an OpenAPI/AsyncAPI spec (contract-first, before code)
+- dast-ffuf — contributes `endpoint` nodes discovered on a live target
 - information-flow — labels this spine into integrity/confidentiality flows
 - weakness-graph — a mover with a weakness becomes a violation when it sits on a flow
 

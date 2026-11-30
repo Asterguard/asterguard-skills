@@ -40,7 +40,11 @@
       { "name": "grype",      "purpose": "SBOM + CVE (SCA)",        "install": "brew install grype  |  curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh" },
       { "name": "syft",       "purpose": "SBOM generation",         "install": "brew install syft" },
       { "name": "checkov",    "purpose": "IaC misconfiguration",    "install": "pipx install checkov" },
-      { "name": "trufflehog", "purpose": "secret detection",        "install": "brew install trufflehog" }
+      { "name": "hadolint",   "purpose": "Dockerfile lint",         "install": "brew install hadolint" },
+      { "name": "trufflehog", "purpose": "secret detection",        "install": "brew install trufflehog" },
+      { "name": "spectral",   "purpose": "OpenAPI/AsyncAPI spec lint (api-spec-lint)", "install": "npm install -g @stoplight/spectral-cli" },
+      { "name": "ffuf",       "purpose": "web/API fuzz + endpoint discovery (dast-ffuf)", "install": "brew install ffuf  |  go install github.com/ffuf/ffuf/v2@latest" },
+      { "name": "mitmproxy",  "purpose": "interactive intercept/modify/replay proxy (api-proxy-intercept)", "install": "brew install mitmproxy  |  pip install mitmproxy" }
     ],
     "proxy": { "name": "asterguard-proxy", "purpose": "LLM-aware record/replay proxy", "source": "./skills/proxy-recon/scripts/proxy.py" }
   }

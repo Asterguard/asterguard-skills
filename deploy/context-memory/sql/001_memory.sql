@@ -13,8 +13,11 @@ CREATE TABLE IF NOT EXISTS security_memory (
     kind        TEXT NOT NULL,                 -- one of: decision | finding | fix | review | waiver
     promoted    BOOLEAN NOT NULL DEFAULT FALSE, -- review-gated: a one-off → an approved team pattern
     created_at  DOUBLE PRECISION NOT NULL,      -- epoch seconds (matches the backend contract)
-    document    JSONB NOT NULL DEFAULT '{}'     -- the full record incl. the *why*
+    document    JSONB NOT NULL DEFAULT '{}',    -- the full record incl. the *why*
+    status      TEXT NOT NULL DEFAULT 'raw'     -- raw until the enrichment worker finishes
 );
+
+ALTER TABLE security_memory ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'raw';
 
 CREATE INDEX IF NOT EXISTS ix_security_memory_tenant      ON security_memory (tenant);
 CREATE INDEX IF NOT EXISTS ix_security_memory_tenant_app  ON security_memory (tenant, app);

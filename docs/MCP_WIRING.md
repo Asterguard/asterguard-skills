@@ -107,6 +107,30 @@ knowledge catalog and the behavioral red-team are **not** part of this tier — 
 Progression: **local-first** (offline files) → **team tier** (these stores) → **enterprise** (knowledge
 grounding + behavioral + runtime enforcement).
 
+## The free context server + the new tools
+
+The team-tier store is also packaged as a **free, self-hostable context server** (`python -m
+astervault.context_server`, shipped in [`../deploy/context-memory/`](../deploy/context-memory/)) — the
+same context/memory/knowledge tools with tenant isolation and **no enforcement code** (it cannot broker a
+credential or run an offensive tool). A team runs it against their own Postgres/Qdrant. Hosted users don't
+run a second thing: the one gateway serves the same tools, which simply need **no ARS token** (free vs
+paid is a token distinction, not a separate process).
+
+New tools on this surface (beyond `knowledge.*` / `memory.*`):
+
+| Tool | What it adds |
+| --- | --- |
+| `knowledge.recall_packs` | curated runbooks/playbooks/personas (shared, cross-tenant) — day-zero context, ranked below your own memory, advisory |
+| `action.record` | a **documented action** (a whole triage/remediation as a narrated exemplar); persists `raw`, enriched in the background, recalled as a worked example |
+| `assets.search` | read the tenant's stored security graph — *which agents can reach a resource* |
+| `findings.*` · `learning.*` · `decisions.search` · `context.resolve` · `engagement.resume` | domain-friendly aliases over `context.*` / `memory.*` |
+
+**Semantic recall + enrichment need three env vars** (absent ⇒ the install runs **lexical-only**, a valid
+mode): `ASTERVAULT_RECALL_QDRANT_URL` (team-recall + pack vectors — *not* the `PACKS` var),
+`ASTERVAULT_LLM_API_KEY` (or `OPENAI_API_KEY`, or a local model via `EMBEDDING_MODEL`), and
+`ASTERVAULT_ENRICH_INTERVAL` (runs the background enrichment worker). **Self-host brings its own key or
+model** — no vendor key is required or used. See [`../deploy/context-memory/.env.example`](../deploy/context-memory/.env.example).
+
 ## Per-harness
 
 - **Claude Code** — `.mcp.json` is picked up automatically when the plugin is installed.
