@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterGuard — Agent-risk ROI</title>
+<meta name="description" content="Model what your AI agents put at risk and what continuous AsterGuard security avoids: fleet size → high-risk agents → expected annual loss → loss avoided. Illustrative targets pending your own numbers.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-top:22px}
+.slider{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.slider:last-of-type{border-bottom:0}
+.sl-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
+.sl-top span{color:var(--muted);font-size:.92rem}
+.sl-top b{font-family:var(--f-disp);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:transparent;cursor:pointer;margin:6px 0 2px;background-image:linear-gradient(var(--fg),var(--fg)),linear-gradient(var(--line),var(--line));background-size:var(--p,0%) 8px,100% 8px;background-repeat:no-repeat;background-position:left center}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.28)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.result{background:var(--panel-2);border-radius:var(--radius-sm);padding:14px}
+.result .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.result strong{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.4rem,3vw,1.85rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.result.exp strong{color:var(--crit)} .result.avoid strong{color:var(--ok)}
+@media(min-width:760px){.results{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="docnav">
+    <a class="brand" href="index.html">AsterGuard</a>
+    <div class="links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="advantages.html">Advantages</a>
+      <a href="roi.html">Skills ROI</a>
+      <a href="roi-agents.html" aria-current="page">Agent ROI</a>
+      <a href="https://github.com/Asterguard/asterguard-skills">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">AsterGuard advantages · ROI for agents</span>
+    <h1>What your AI agents put at risk — and what securing them is worth.</h1>
+    <p class="lede">AI agents touch data, call tools, and act on untrusted input. A single agent breach —
+      exfiltrated PII, an unauthorized transaction, a cross-tenant leak, a compliance violation — can cost more
+      than a year of securing the whole fleet. Model your exposure, and what <b>continuous</b> agent security avoids.</p>
+  </header>
+
+  <section id="calc">
+    <span class="eyebrow">Model your agent risk</span>
+    <h2>Agent-risk ROI calculator</h2>
+    <p class="lede" style="margin-top:10px">Move the sliders to the fleet in front of you. The default — 25 agents,
+      60% high-risk, $250k per incident, 15% annual likelihood, 60% risk reduction — carries <b>$562,500</b> of
+      annual exposure and avoids <b>$337,500</b> of it.</p>
+
+    <form class="calc" id="roi">
+      <label class="slider">
+        <span class="sl-top"><span>AI agents in production</span><b id="v-agents">25</b></span>
+        <input id="agents" type="range" min="1" max="300" value="25">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Share touching sensitive data or holding real authority</span><b id="v-risk">60%</b></span>
+        <input id="risk" type="range" min="0" max="100" value="60">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Average cost of one agent security incident</span><b id="v-cost">$250,000</b></span>
+        <input id="cost" type="range" min="10000" max="5000000" step="10000" value="250000">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Annual incident likelihood per high-risk agent</span><b id="v-like">15%</b></span>
+        <input id="like" type="range" min="0" max="60" value="15">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Risk reduction with continuous AsterGuard security</span><b id="v-red">60%</b></span>
+        <input id="red" type="range" min="0" max="90" value="60">
+      </label>
+
+      <div class="results" aria-live="polite">
+        <div class="result"><span class="k">High-risk agents</span><strong id="o-high">15</strong></div>
+        <div class="result exp"><span class="k">Annual risk exposure</span><strong id="o-exp">$562,500</strong></div>
+        <div class="result avoid"><span class="k">Expected loss avoided / yr</span><strong id="o-avoid">$337,500</strong></div>
+        <div class="result"><span class="k">Residual exposure</span><strong id="o-res">$225,000</strong></div>
+      </div>
+    </form>
+    <div class="note"><b>How the numbers are built.</b> High-risk agents = agents × the high-risk share. Annual
+      exposure = high-risk agents × incident cost × annual likelihood (an expected-loss estimate, not a prediction
+      any one agent will be breached). Loss avoided = exposure × the risk reduction continuous assessment delivers.
+      Incident costs follow published breach-cost ranges; the figures are <b>illustrative, pending your own
+      numbers</b>, and risk reduced is not a guarantee of prevention.</div>
+  </section>
+
+  <section id="other">
+    <span class="eyebrow">The other half of the case</span>
+    <h2>This is the risk avoided. There's also the time saved.</h2>
+    <p class="lede" style="margin-top:10px">This calculator models the <b>risk</b> continuous agent security removes.
+      For the <b>engineering time and cost</b> saved doing the security work faster with the free Skills —
+      2× the assessments with the same headcount — see the <a href="roi.html">AsterGuard Skills ROI →</a>,
+      or both side by side on <a href="advantages.html">AsterGuard Advantages</a>.</p>
+  </section>
+
+  <footer>
+    AsterGuard · illustrative targets, pending your own data · <a href="advantages.html">Advantages</a> ·
+    <a href="roi.html">Skills ROI</a> · <a href="index.html">Home</a> ·
+    <a href="https://github.com/Asterguard/asterguard-skills">GitHub</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById("roi");
+  function paint(i){var mn=+i.min,mx=+i.max,v=+i.value;i.style.setProperty("--p",(mx===mn?0:(v-mn)/(mx-mn)*100)+"%");}
+  function usd(n){return "$"+Math.round(n).toLocaleString("en-US");}
+  function render(){
+    var agents=+f.agents.value, risk=+f.risk.value, cost=+f.cost.value, like=+f.like.value, red=+f.red.value;
+    document.getElementById("v-agents").textContent=agents;
+    document.getElementById("v-risk").textContent=risk+"%";
+    document.getElementById("v-cost").textContent=usd(cost);
+    document.getElementById("v-like").textContent=like+"%";
+    document.getElementById("v-red").textContent=red+"%";
+    var high=Math.round(agents*risk/100);
+    var exp=high*cost*(like/100);
+    var avoid=exp*(red/100);
+    var res=exp-avoid;
+    document.getElementById("o-high").textContent=high.toLocaleString("en-US");
+    document.getElementById("o-exp").textContent=usd(exp);
+    document.getElementById("o-avoid").textContent=usd(avoid);
+    document.getElementById("o-res").textContent=usd(res);
+    Array.prototype.forEach.call(f.querySelectorAll("input[type=range]"),paint);
+  }
+  f.addEventListener("input",render); render();
+})();
+</script>
+</body>
+</html>
