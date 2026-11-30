@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterGuard Security Skills</title>
+<meta name="description" content="Agentic security as skills your agent runs itself — scan an agent or repo, build its attack-surface graph, red-team it, prove where it breaks with a canary, and write the fix as policy. Local-first; 111 skills for Claude Code, Codex and any MCP harness.">
+<meta property="og:title" content="AsterGuard Security Skills">
+<meta property="og:description" content="111 agentic-security skills your agent runs itself — scan, graph, red-team, prove the break, fix as policy. Local-first.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#f0f2f6; --fg:#161b23; --muted:#5c6673; --faint:#8a93a1;
+  --line:#e3e7ee; --accent:#a6780a; --accent-soft:#f6eccf; --ok:#2d7d54; --held:#2763a6; --crit:#b4452f;
+  --radius:12px; --radius-sm:8px;
+  --f-disp:"Chivo",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0d13; --panel:#121823; --panel-2:#0f141d; --fg:#e7ecf3; --muted:#9099a7; --faint:#69727f;
+  --line:#222a38; --accent:#e4c762; --accent-soft:#2a2410; --ok:#5fc98c; --held:#6db0ff; --crit:#e2715a;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0a0d13; --panel:#121823; --panel-2:#0f141d; --fg:#e7ecf3; --muted:#9099a7; --faint:#69727f;
+  --line:#222a38; --accent:#e4c762; --accent-soft:#2a2410; --ok:#5fc98c; --held:#6db0ff; --crit:#e2715a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:38px;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--f-disp);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-weight:900;font-size:clamp(2.1rem,6vw,3.2rem);letter-spacing:-.02em}
+h2{font-weight:700;font-size:clamp(1.3rem,3.6vw,1.8rem);letter-spacing:-.01em}
+h3{font-weight:700;font-size:1.02rem}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.1rem;max-width:64ch}
+code{font-family:var(--f-mono);font-size:.88em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.docnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:11px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.docnav .brand{font-family:var(--f-disp);font-weight:700;font-size:.9rem;letter-spacing:-.01em;color:var(--fg)}
+.docnav .brand:hover{text-decoration:none}
+.docnav .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--f-mono);font-size:.78rem}
+.docnav .links a{color:var(--muted)}
+.docnav .links a[aria-current]{color:var(--accent);font-weight:600}
+
+.hero{padding-block:54px 8px;border-top:0}
+.hero .eyebrow{display:block;margin-bottom:14px}
+.hero h1{margin-bottom:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.82rem;font-weight:600;padding:10px 16px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#1a1405;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+
+/* metrics strip */
+.metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:30px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px}
+.metric .n{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.4rem,3.2vw,1.9rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.metric .n.accent{color:var(--accent)}
+.metric .l{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:7px;display:block}
+.metric.proj .n{color:var(--ok)}
+.hint{margin-top:12px;color:var(--faint);font-size:.82rem}
+.hint a{color:var(--muted)}
+
+/* install */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h3{margin-bottom:10px}
+pre{margin:0;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px;overflow-x:auto;font-family:var(--f-mono);font-size:.82rem;line-height:1.5}
+.card p{color:var(--muted);font-size:.92rem;margin-top:10px}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px}
+.cat .group{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.cat h3{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.cat h3 .k{font-family:var(--f-mono);font-size:.64rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cat ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.cat li{font-size:.92rem;color:var(--muted)}
+.cat li b{color:var(--fg);font-family:var(--f-mono);font-weight:600;font-size:.86rem}
+.tool{font-family:var(--f-mono);font-size:.7rem;color:var(--accent)}
+
+/* films */
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.film{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:inherit}
+.film:hover{border-color:var(--accent);text-decoration:none}
+.film .who{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.film h3{font-size:1rem}
+.film p{color:var(--muted);font-size:.88rem}
+.film .go{font-family:var(--f-mono);font-size:.78rem;color:var(--accent);margin-top:3px}
+
+.note{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:13px 16px;margin-top:18px;font-size:.92rem;color:var(--muted)}
+.note b{color:var(--fg)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.two .card .s{font-family:var(--f-mono);font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.s.ship{color:var(--ok)} .s.early{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--faint);font-size:.84rem}
+@media (max-width:860px){.metrics{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.metrics{grid-template-columns:repeat(2,1fr)} .two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="docnav">
+    <a class="brand" href="index.html">AsterGuard Skills</a>
+    <div class="links">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="#install">Install</a>
+      <a href="#catalog">Catalog</a>
+      <a href="roi.html">ROI</a>
+      <a href="https://agenticrisklabs.io/help/asterguard/">Docs</a>
+      <a href="https://github.com/Asterguard/asterguard-skills">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">AsterGuard · agentic security skills</span>
+    <h1>Security your agent runs on itself.</h1>
+    <p class="lede">Add these skills to your harness and ask for a review. The agent <b>scans</b> an agent or
+      repo, <b>builds its attack-surface graph</b>, <b>red-teams it</b>, <b>proves</b> where it breaks with a
+      canary — not a guess — and <b>writes the fix as policy</b>. The whole method runs <b>locally</b>, no account.</p>
+    <div class="btns">
+      <a class="btn primary" href="#install">Install &nbsp;→</a>
+      <a class="btn" href="https://agenticrisklabs.io/#watch">▶ Watch the demo</a>
+      <a class="btn" href="roi.html">See the ROI</a>
+      <a class="btn" href="https://github.com/Asterguard/asterguard-skills">GitHub ↗</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><span class="n accent">111</span><span class="l">Skills</span></div>
+      <div class="metric"><span class="n">633</span><span class="l">Weaknesses</span></div>
+      <div class="metric"><span class="n">7</span><span class="l">Frameworks</span></div>
+      <div class="metric proj"><span class="n">2×</span><span class="l">Assessments / head</span></div>
+      <div class="metric proj"><span class="n">61%</span><span class="l">Less hands-on time</span></div>
+      <div class="metric proj"><span class="n">$780K</span><span class="l">Projected / yr</span></div>
+    </div>
+    <p class="hint">Skills, weaknesses and frameworks are shipped facts. The <span style="color:var(--ok)">green</span>
+      figures are product targets pending a benchmark — move the sliders on the <a href="roi.html">ROI calculator</a>
+      for the org in front of you. Standards: OWASP LLM &amp; API Top&nbsp;10 · CWE · MITRE ATT&amp;CK/CAPEC · NIST · ISO&nbsp;27001/9001 · SOC&nbsp;2 · HIPAA.</p>
+  </header>
+
+  <section id="install">
+    <span class="eyebrow">Install &amp; try</span>
+    <h2>Runs in whatever harness your engineers already use</h2>
+    <p class="lede" style="margin-top:10px">Offline needs nothing but the harness and local scanners (auto-installed). The hosted gateway is optional — see <a href="#offline">offline vs connected</a>.</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Claude Code (plugin)</h3>
+<pre>/plugin marketplace add Asterguard/asterguard-skills
+/plugin install asterguard-security@asterguard-marketplace</pre>
+        <p>Then ask: <i>"profile this agent and red-team the risky paths."</i> Leave <code>ASTERVAULT_MCP_URL</code> unset to run offline.</p>
+      </div>
+      <div class="card">
+        <h3>Codex / Cursor / OpenCode / DeepSeek</h3>
+<pre>scripts/build-codex.sh
+# → ./dist/codex/ (AGENTS.md + skills/)</pre>
+        <p>The skill bodies are plain Markdown against one schema, so any harness that follows instructions and speaks MCP runs them.</p>
+      </div>
+      <div class="card">
+        <h3>Local collectors</h3>
+<pre>semgrep · grype+syft · checkov
+hadolint · trufflehog · spectral
+ffuf · mitmproxy · nuclei</pre>
+        <p><code>local-scan</code> bootstraps whichever a lane needs — nothing to set up by hand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <span class="eyebrow">111 skills · each tool- and framework-grounded</span>
+    <h2>The catalog</h2>
+    <p class="lede" style="margin-top:10px">Everything runs client-side; the optional gateway only grounds (recall) and remembers (capture).</p>
+    <div class="cat">
+      <div class="group">
+        <h3>Scan &amp; graph <span class="k">tier 1 · structural</span></h3>
+        <ul>
+          <li><b>local-scan</b> <span class="tool">semgrep · grype · checkov · hadolint · trufflehog</span> — SAST · SCA+CVE · IaC · Dockerfile · secrets · AI-BOM</li>
+          <li><b>api-spec-lint</b> <span class="tool">Spectral · OWASP-API</span> — spec findings + endpoint nodes</li>
+          <li><b>data-flow · information-flow</b> — PII/PCI/PHI flows &amp; missing controls</li>
+          <li><b>weakness-graph · agent-profiling</b> — weakness↔control graph · agent authority</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Dynamic &amp; red-team <span class="k">tier 2 · behavioral</span></h3>
+        <ul>
+          <li><b>dast-generation</b> <span class="tool">nuclei / ZAP</span> — graph-grounded probes with proof-matchers</li>
+          <li><b>dast-ffuf</b> <span class="tool">ffuf</span> · <b>api-proxy-intercept</b> <span class="tool">mitmproxy</span></li>
+          <li><b>attacker ▸ defender ▸ judge</b> — verdict from out-of-band evidence</li>
+          <li><b>canary-testing</b> — plant &amp; detect on egress = <i>proof</i>, not opinion</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Risk, fix &amp; memory</h3>
+        <ul>
+          <li><b>risk-context</b> — KEV/EPSS/reachability feature vector → risk</li>
+          <li><b>remediation</b> <span class="tool">SPIFFE · IAM · OPA/Cedar · DLP</span> — least-privilege policy-as-code</li>
+          <li><b>risk-report</b> — the attack-path HTML report</li>
+          <li><b>engagement · knowledge-recall · memory-capture</b> — context that compounds</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Supply chain · audit · offensive · ops</h3>
+        <ul>
+          <li><b>skill-scan · mcp-tool-audit</b> — vet what you install (AST/taint · YARA · CVE)</li>
+          <li><b>compliance-auditor</b> — ISO 27001/9001 · SOC 2 · HIPAA, no citation no verdict</li>
+          <li><b>offensive-engineer</b> — authorized pentest, token-gated</li>
+          <li>~60 SecOps runbooks + 13 personas</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hint">Full catalog, per-skill docs and the shared schema on <a href="https://github.com/Asterguard/asterguard-skills">GitHub</a>.</p>
+  </section>
+
+  <section id="watch">
+    <span class="eyebrow">See it work</span>
+    <h2>Four short films, one per part of the problem</h2>
+    <div class="films">
+      <a class="film" href="https://agenticrisklabs.io/videos/asterguard-skills.mp4">
+        <span class="who">Engineers shipping agents</span><h3>The Skills</h3>
+        <p>The full review inside Claude Code: scan → graph → attacker ▸ defender ▸ judge with a canary-proven leak → fix as policy.</p><span class="go">Watch →</span></a>
+      <a class="film" href="https://agenticrisklabs.io/videos/asterguard-ciso-risk.mp4">
+        <span class="who">Security leaders</span><h3>The Invisible Risk</h3>
+        <p>One sales agent from a planted note to a live attack — then which agents share the exposure.</p><span class="go">Watch →</span></a>
+      <a class="film" href="https://agenticrisklabs.io/videos/asterguard-attack-surface.mp4">
+        <span class="who">Security architects</span><h3>The Attack Surface</h3>
+        <p>Identity, cloud, code and data joined into one record per agent, then across the fleet.</p><span class="go">Watch →</span></a>
+      <a class="film" href="https://agenticrisklabs.io/videos/asterguard-behavioral.mp4">
+        <span class="who">AppSec &amp; red teams</span><h3>The Proof</h3>
+        <p>A planted note becoming a live attack — the evidence, the root cause, the fix as policy.</p><span class="go">Watch →</span></a>
+    </div>
+  </section>
+
+  <section id="offline">
+    <span class="eyebrow">Honest about what's shipped</span>
+    <h2>Offline vs connected</h2>
+    <div class="two">
+      <div class="card">
+        <span class="s ship">● Offline — shipped</span>
+        <p style="margin-top:8px">The harness's own model does all the reasoning: scan, structural graphs, generated DAST + behavioral tests, the attacker ▸ defender ▸ judge loop, locally-planted canaries, policy-as-code, and the HTML report. <b>Nothing leaves the box.</b></p>
+      </div>
+      <div class="card">
+        <span class="s early">● Connected — early access</span>
+        <p style="margin-top:8px">An optional hosted gateway adds registry-grounded weakness IDs (633-weakness registry), the framework crosswalk, an independent canary verifier, and shared team memory. Calibrated ARS and enforcement are on the roadmap. <b>Only structural findings are sent — never raw code or traffic.</b></p>
+      </div>
+    </div>
+    <div class="note"><b>Want connected mode?</b> <a href="https://github.com/Asterguard/asterguard-skills/issues">Open an issue</a> or contact AsterGuard for a gateway endpoint + an ARS token. Offline runs carry no token.</div>
+  </section>
+
+  <footer>
+    AsterGuard Security Skills · authorized engagements only · local-first, gateway-backed when connected. &nbsp;·&nbsp;
+    <a href="https://github.com/Asterguard/asterguard-skills">GitHub</a> · <a href="roi.html">ROI</a> · <a href="https://agenticrisklabs.io/help/asterguard/">Docs</a>
+  </footer>
+
+</div>
+
+</body>
+</html>

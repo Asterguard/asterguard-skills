@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AsterGuard Skills — Benefits and ROI</title>
+<meta name="description" content="Illustrative time savings and ROI for AsterGuard Skills: 2× security assessment throughput with the same headcount. Product targets until a benchmark validates them.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#f0f2f6; --fg:#161b23; --muted:#5c6673; --faint:#8a93a1;
+  --line:#e3e7ee; --accent:#a6780a; --accent-soft:#f6eccf; --ok:#2d7d54; --held:#2763a6;
+  --track:#2a3140;
+  --bar-trad:#c5ced8; --bar-ai:#7ea4c4; --bar-skills:#2a9d8f; --bar-ctx:#1b7f6e;
+  --radius:12px; --radius-sm:8px;
+  --f-disp:"Chivo",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0d13; --panel:#121823; --panel-2:#0f141d; --fg:#e7ecf3; --muted:#9099a7; --faint:#69727f;
+  --line:#222a38; --accent:#e4c762; --accent-soft:#2a2410; --ok:#5fc98c; --held:#6db0ff;
+  --track:#1a2030;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0a0d13; --panel:#121823; --panel-2:#0f141d; --fg:#e7ecf3; --muted:#9099a7; --faint:#69727f;
+  --line:#222a38; --accent:#e4c762; --accent-soft:#2a2410; --ok:#5fc98c; --held:#6db0ff;
+  --track:#1a2030;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+.wrap{max-width:940px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:34px;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--f-disp);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-weight:900;font-size:clamp(2rem,6vw,3.05rem);letter-spacing:-.02em}
+h2{font-weight:700;font-size:clamp(1.3rem,3.6vw,1.75rem);letter-spacing:-.01em}
+h3{font-weight:700;font-size:1.02rem}
+p{margin:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.lede{color:var(--muted);font-size:1.08rem;max-width:64ch}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.docnav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:11px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.docnav .brand{font-family:var(--f-disp);font-weight:700;font-size:.9rem;letter-spacing:-.01em;color:var(--fg)}
+.docnav .brand:hover{text-decoration:none}
+.docnav .links{display:flex;flex-wrap:wrap;gap:8px 16px;font-family:var(--f-mono);font-size:.78rem}
+.docnav .links a{color:var(--muted)}
+.docnav .links a[aria-current]{color:var(--accent);font-weight:600}
+
+.hero{padding-block:52px 8px}
+.hero .eyebrow{display:block;margin-bottom:14px}
+.hero h1{margin-bottom:16px}
+.jumps{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;font-family:var(--f-mono);font-size:.78rem}
+.jumps a{color:var(--muted)}
+
+.targets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.target{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 18px}
+.target .stat{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.9rem,4vw,2.5rem);letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.target p{color:var(--muted);font-size:.95rem;max-width:38ch}
+.target.lead{border-color:var(--accent)}
+.target.lead .stat{color:var(--accent)}
+
+.note{background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:12px 15px;margin-top:16px;font-size:.9rem;color:var(--muted)}
+.note b{color:var(--fg)}
+
+.bars{display:flex;flex-direction:column;gap:16px;margin-top:22px}
+.bar-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px;font-size:.95rem}
+.bar-h b{font-family:var(--f-mono);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:18px;border-radius:6px;background:var(--track);overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.fill.trad{background:var(--bar-trad)}
+.fill.ai{background:var(--bar-ai)}
+.fill.skills{background:var(--bar-skills)}
+.fill.ctx{background:var(--bar-ctx)}
+.caption{margin-top:14px;color:var(--faint);font-size:.84rem}
+
+.tablewrap{overflow-x:auto;margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.total td{font-weight:700;background:var(--panel-2)}
+tr.hl td{background:var(--accent-soft)}
+
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 8px;margin-top:22px}
+.slider{display:block;padding:12px 0 14px;border-bottom:1px solid var(--line)}
+.slider:last-of-type{border-bottom:0}
+.sl-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
+.sl-top span{color:var(--muted);font-size:.92rem}
+.sl-top b{font-family:var(--f-disp);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:transparent;cursor:pointer;margin:6px 0 2px;
+  background-image:linear-gradient(var(--fg),var(--fg)),linear-gradient(var(--line),var(--line));
+  background-size:var(--p,0%) 8px,100% 8px;background-repeat:no-repeat;background-position:left center;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--fg);
+  box-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+input[type=range]::-moz-range-track{height:8px;background:transparent;border:0}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.28)}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.result{background:var(--panel-2);border-radius:var(--radius-sm);padding:14px 14px 12px}
+.result .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.result strong{font-family:var(--f-disp);font-weight:900;font-size:clamp(1.45rem,3vw,1.85rem);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.steps li{color:var(--muted);margin-left:1.1rem}
+.steps b{color:var(--fg);font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:28px 48px;color:var(--faint);font-size:.84rem}
+@media (max-width:680px){
+  .targets,.results{grid-template-columns:1fr}
+}
+@media (min-width:760px){
+  .results{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="docnav">
+    <a class="brand" href="index.html">AsterGuard Skills</a>
+    <div class="links">
+      <a href="index.html">Overview</a>
+      <a href="#targets">Targets</a>
+      <a href="#calculator" aria-current="page">ROI</a>
+      <a href="index.html#install">Install</a>
+      <a href="https://agenticrisklabs.io/help/asterguard/benefits.html">Docs site</a>
+      <a href="https://github.com/Asterguard/asterguard-skills">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow">AsterGuard Skills · product targets</span>
+    <h1>2× the security assessments, with the same headcount.</h1>
+    <p class="lede">For supported, repeatable workflows, the working estimate is a <b>40–60% reduction in hands-on security engineering time</b> versus engineers doing the same work manually with existing tools. With a mature shared context, repeat assessments could reach <b>60–75%</b>. A 50% cut in security work is a smaller slice of overall engineering time — and still the commercial outcome worth proving.</p>
+    <nav class="jumps" aria-label="On this page">
+      <a href="#targets">Targets</a>
+      <a href="#time">Hands-on time</a>
+      <a href="#workflows">Workflows</a>
+      <a href="#calculator">ROI calculator</a>
+      <a href="#context">Shared context</a>
+      <a href="#proof">How to prove it</a>
+    </nav>
+  </header>
+
+  <section id="targets">
+    <span class="eyebrow">What we would publish, once measured</span>
+    <h2>Four targets, one commercial outcome</h2>
+    <p class="lede" style="margin-top:10px">These are product performance targets. They become claims after a benchmark holds them.</p>
+    <div class="targets">
+      <article class="target">
+        <p class="stat">30–40%</p>
+        <p>Less security engineering time compared with generic AI agents</p>
+      </article>
+      <article class="target">
+        <p class="stat">50–60%</p>
+        <p>Less time on repeat security assessments with shared context</p>
+      </article>
+      <article class="target">
+        <p class="stat">5–10%</p>
+        <p>Overall engineering capacity recovered in security-intensive organizations</p>
+      </article>
+      <article class="target lead">
+        <p class="stat">2×</p>
+        <p>Security assessment throughput on workflows with 50% time savings</p>
+      </article>
+    </div>
+    <div class="note"><b>The outcome to prove.</b> 2× security assessment capacity with the same engineering headcount is a clearer result for a CISO than a catalog of skills. The same model, the same tools, and the same acceptance bar — more finished assessments.</div>
+  </section>
+
+  <section id="time">
+    <span class="eyebrow">Versus coding agents customers already run</span>
+    <h2>Illustrative hands-on time for an equivalent security assessment</h2>
+    <p class="lede" style="margin-top:10px">Customers will already be using a coding agent. The increment over that baseline is the number that matters.</p>
+    <div class="bars" role="list">
+      <div role="listitem">
+        <div class="bar-h"><span>Traditional security engineering</span><b>80 hrs</b></div>
+        <div class="track" aria-hidden="true"><div class="fill trad" style="width:100%"></div></div>
+      </div>
+      <div role="listitem">
+        <div class="bar-h"><span>Generic AI coding agents</span><b>50 hrs</b></div>
+        <div class="track" aria-hidden="true"><div class="fill ai" style="width:62.5%"></div></div>
+      </div>
+      <div role="listitem">
+        <div class="bar-h"><span>AsterGuard Skills</span><b>31 hrs</b></div>
+        <div class="track" aria-hidden="true"><div class="fill skills" style="width:38.75%"></div></div>
+      </div>
+      <div role="listitem">
+        <div class="bar-h"><span>Skills + mature shared context</span><b>22 hrs</b></div>
+        <div class="track" aria-hidden="true"><div class="fill ctx" style="width:27.5%"></div></div>
+      </div>
+    </div>
+    <p class="caption">Hypothetical comparison at equivalent assessment quality. Includes human review. Assumes configured tools, supported applications, and access to the systems under assessment. Excludes first-time platform integration.</p>
+
+    <h3 style="margin-top:28px">Incremental reduction over generic AI coding agents</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Capability</th><th class="num">Target time reduction</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Standalone AsterGuard Skills</td><td class="num">20–40%</td></tr>
+          <tr><td>Skills + shared security context</td><td class="num">35–55%</td></tr>
+          <tr><td>Skills + context + Security Workforce</td><td class="num">50–70%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">The gain comes from skipping repeated context discovery, prompt construction, tool selection, test generation, evidence correlation, and report preparation.</p>
+  </section>
+
+  <section id="workflows">
+    <span class="eyebrow">One illustrative workload</span>
+    <h2>Where the 80 hours go</h2>
+    <p class="lede" style="margin-top:10px">The same assessment, task by task. 80 hours by hand, 31 hours with AsterGuard Skills — about 61% less hands-on time, with a person still reviewing the result.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Security task</th>
+            <th class="num">Without skills</th>
+            <th class="num">With AsterGuard</th>
+            <th class="num">Savings</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Agent profiling and inventory</td><td class="num">4 hrs</td><td class="num">1 hr</td><td class="num">75%</td></tr>
+          <tr><td>Security architecture review</td><td class="num">8 hrs</td><td class="num">3 hrs</td><td class="num">63%</td></tr>
+          <tr><td>Threat modeling</td><td class="num">8 hrs</td><td class="num">3 hrs</td><td class="num">63%</td></tr>
+          <tr><td>MCP server security assessment</td><td class="num">6 hrs</td><td class="num">2 hrs</td><td class="num">67%</td></tr>
+          <tr><td>Vulnerability investigation</td><td class="num">4 hrs</td><td class="num">2 hrs</td><td class="num">50%</td></tr>
+          <tr><td>Behavioral test generation</td><td class="num">8 hrs</td><td class="num">2 hrs</td><td class="num">75%</td></tr>
+          <tr><td>Offensive security validation</td><td class="num">16 hrs</td><td class="num">8 hrs</td><td class="num">50%</td></tr>
+          <tr><td>Remediation and policy recommendations</td><td class="num">6 hrs</td><td class="num">3 hrs</td><td class="num">50%</td></tr>
+          <tr><td>Security regression testing</td><td class="num">4 hrs</td><td class="num">1 hr</td><td class="num">75%</td></tr>
+          <tr><td>Security reporting</td><td class="num">4 hrs</td><td class="num">1 hr</td><td class="num">75%</td></tr>
+          <tr><td>Audit evidence preparation</td><td class="num">12 hrs</td><td class="num">5 hrs</td><td class="num">58%</td></tr>
+          <tr class="total"><td>Total</td><td class="num">80 hrs</td><td class="num">31 hrs</td><td class="num">61%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption">Remediation implementation beyond the recommendations, and the first integration of the platform, sit outside this total.</p>
+  </section>
+
+  <section id="calculator">
+    <span class="eyebrow">Engineering productivity</span>
+    <h2>ROI calculator</h2>
+    <p class="lede" style="margin-top:10px">Security is one slice of an engineer’s week. Move the sliders to the org in front of you. The default — 50 software engineers, 5 security engineers, 50% less security time, $100 an hour — recovers 162.5 hours a week.</p>
+
+    <form class="calc" id="roi">
+      <label class="slider">
+        <span class="sl-top"><span>Software engineers</span><b id="v-swe">50</b></span>
+        <input id="swe" name="swe" type="range" min="1" max="300" value="50" aria-valuemin="1" aria-valuemax="300">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Security engineers</span><b id="v-sec">5</b></span>
+        <input id="sec" name="sec" type="range" min="0" max="40" value="5">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Security work per developer / week</span><b id="v-swe-hrs">4 hrs</b></span>
+        <input id="swe-hrs" name="sweHrs" type="range" min="0" max="20" step="0.5" value="4">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Automatable work per security engineer / week</span><b id="v-sec-hrs">25 hrs</b></span>
+        <input id="sec-hrs" name="secHrs" type="range" min="0" max="40" value="25">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Time reduction with AsterGuard</span><b id="v-cut">50%</b></span>
+        <input id="cut" name="cut" type="range" min="0" max="80" value="50">
+      </label>
+      <label class="slider">
+        <span class="sl-top"><span>Loaded engineering hourly cost</span><b id="v-rate">$100</b></span>
+        <input id="rate" name="rate" type="range" min="25" max="300" step="5" value="100">
+      </label>
+
+      <div class="results" aria-live="polite">
+        <div class="result">
+          <span class="k">Weekly hours recovered</span>
+          <strong id="out-hours">162.5</strong>
+        </div>
+        <div class="result">
+          <span class="k">Equivalent capacity</span>
+          <strong id="out-fte">4.1 FTEs</strong>
+        </div>
+        <div class="result">
+          <span class="k">Annual productivity value</span>
+          <strong id="out-value">$780,000</strong>
+        </div>
+        <div class="result">
+          <span class="k">Engineering time recovered</span>
+          <strong id="out-pct">7.4%</strong>
+        </div>
+      </div>
+    </form>
+    <div class="note"><b>How the numbers are built.</b> Weekly hours recovered = (software engineers × hours of security work + security engineers × automatable hours) × the time reduction. Capacity divides that by a 40-hour week. Annual value multiplies by 48 working weeks and the loaded hourly cost. The percentage is recovered hours divided by every engineer’s full week. That capacity is time given back. Licensing, inference, and infrastructure are excluded, and the hours are not automatically a cash saving.</div>
+  </section>
+
+  <section id="context">
+    <span class="eyebrow">Where shared context compounds</span>
+    <h2>Twenty MCP servers, reviewed once and then again</h2>
+    <p class="lede" style="margin-top:10px">When the servers share architecture and security characteristics, threat models, tests, permission templates, approved remediations, false-positive decisions, and compliance mappings get reused. The second assessment is cheaper than the first.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th class="num">First assessment</th>
+            <th class="num">Each later one</th>
+            <th class="num">Total for 20</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Manual reviews</td><td class="num">8 hrs</td><td class="num">8 hrs</td><td class="num">160 hrs</td></tr>
+          <tr><td>Generic AI agents</td><td class="num">5 hrs</td><td class="num">5 hrs</td><td class="num">100 hrs</td></tr>
+          <tr><td>AsterGuard Skills</td><td class="num">3 hrs</td><td class="num">3 hrs</td><td class="num">60 hrs</td></tr>
+          <tr class="hl"><td>AsterGuard + shared context</td><td class="num">3 hrs</td><td class="num">1.5 hrs</td><td class="num">31.5 hrs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>69% less engineering time</b> than generic AI agents alone, in this illustration: 31.5 hours against 100. That compounding — the next review starts ahead — is the result to demonstrate. How the shared context actually accrues is in <a href="https://agenticrisklabs.io/help/asterguard/team-use-cases.html">how teams get better</a>.</div>
+  </section>
+
+  <section id="proof">
+    <span class="eyebrow">Before any of this is a claim</span>
+    <h2>Run it as a benchmark</h2>
+    <p class="lede" style="margin-top:10px">An AsterGuard Skill Effectiveness Benchmark across 20–30 representative security tasks, four groups, one model, one difficulty, one set of tools, one acceptance bar.</p>
+    <ol class="steps">
+      <li>Traditional security tools.</li>
+      <li>Claude Code or Codex, without AsterGuard.</li>
+      <li>The same model, with AsterGuard Skills.</li>
+      <li>AsterGuard Skills with accumulated shared context.</li>
+    </ol>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Initial target</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Hands-on engineering time reduction vs. generic AI</td><td>30–40%</td></tr>
+          <tr><td>Repeat assessment time reduction</td><td>50–60%</td></tr>
+          <tr><td>Token consumption reduction on repeat tasks</td><td>20–40%</td></tr>
+          <tr><td>Security test coverage</td><td>Equal or better</td></tr>
+          <tr><td>Confirmed finding detection rate</td><td>Equal or better</td></tr>
+          <tr><td>False-positive rate</td><td>Equal or lower</td></tr>
+          <tr><td>Human rework</td><td>30% reduction</td></tr>
+          <tr><td>Report completeness</td><td>100% of mandatory fields</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Review time counts.</b> A 2025 METR randomized study found experienced developers expected AI to save time and took 19% longer on the studied tasks (<a href="https://arxiv.org/abs/2507.09089">arXiv:2507.09089</a>). That study is not a benchmark of AsterGuard. It is why rework and review stay inside the measurement.</div>
+    <p style="margin-top:18px;font-weight:600"><a href="https://github.com/Asterguard/asterguard-skills#install">↗&nbsp; Install the skills</a></p>
+  </section>
+
+  <footer>
+    AsterGuard Skills · illustrative targets, pending a benchmark · this page ships in the
+    <a href="https://github.com/Asterguard/asterguard-skills">skills repository</a>.
+    &nbsp;·&nbsp;
+    <a href="https://agenticrisklabs.io/help/asterguard/benefits.html">Same page on the docs site</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var form = document.getElementById("roi");
+  var WEEKS = 48;
+  var WEEK_HOURS = 40;
+
+  function num(n, digits) {
+    var f = Math.pow(10, digits);
+    var r = Math.round(n * f) / f;
+    return r.toLocaleString("en-US", { maximumFractionDigits: digits });
+  }
+
+  function paint(input) {
+    var min = Number(input.min);
+    var max = Number(input.max);
+    var v = Number(input.value);
+    var p = max === min ? 0 : ((v - min) / (max - min)) * 100;
+    input.style.setProperty("--p", p + "%");
+    input.setAttribute("aria-valuenow", String(v));
+  }
+
+  function render() {
+    var swe = Number(form.swe.value);
+    var sec = Number(form.sec.value);
+    var sweHrs = Number(form.sweHrs.value);
+    var secHrs = Number(form.secHrs.value);
+    var cut = Number(form.cut.value);
+    var rate = Number(form.rate.value);
+
+    document.getElementById("v-swe").textContent = String(swe);
+    document.getElementById("v-sec").textContent = String(sec);
+    document.getElementById("v-swe-hrs").textContent = num(sweHrs, 1) + " hrs";
+    document.getElementById("v-sec-hrs").textContent = num(secHrs, 1) + " hrs";
+    document.getElementById("v-cut").textContent = cut + "%";
+    document.getElementById("v-rate").textContent = "$" + rate.toLocaleString("en-US");
+
+    var weekly = (swe * sweHrs + sec * secHrs) * (cut / 100);
+    var headcount = swe + sec;
+    var capacity = headcount * WEEK_HOURS;
+    var fte = weekly / WEEK_HOURS;
+    var annual = weekly * WEEKS * rate;
+    var pct = capacity > 0 ? (weekly / capacity) * 100 : 0;
+
+    document.getElementById("out-hours").textContent = num(weekly, 1);
+    document.getElementById("out-fte").textContent = num(fte, 1) + " FTEs";
+    document.getElementById("out-value").textContent = "$" + Math.round(annual).toLocaleString("en-US");
+    document.getElementById("out-pct").textContent = num(pct, 1) + "%";
+
+    Array.prototype.forEach.call(form.querySelectorAll("input[type=range]"), paint);
+  }
+
+  form.addEventListener("input", render);
+  render();
+})();
+</script>
+
+</body>
+</html>
