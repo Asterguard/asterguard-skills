@@ -44,8 +44,10 @@ Written to `./.asterguard/plan.json` — a list of planned checks across the sta
 | Check type | Collector (client) | Plans |
 |---|---|---|
 | **SAST** | semgrep / opengrep | the rules/queries to run, grounded in the stack's weaknesses + the real data sinks |
-| **DAST** | dast-generation | the dynamic tests to plan (endpoints/flows to probe) |
+| **API spec** | api-spec-lint (spectral) | the OpenAPI/AsyncAPI rules to lint + the endpoints to emit into the graph |
+| **DAST** | dast-generation (+ dast-ffuf discovery) | the dynamic tests to plan (endpoints/flows to probe); ffuf discovers the surface first |
 | **IaC** | kics / checkov | the config policies to run for the detected IaC |
+| **Dockerfile** | hadolint (local-scan lane) | the Dockerfile best-practice/security policies for any `Dockerfile*` |
 | **Secrets / credentials** | trufflehog + patterns | the credential/secret checks (hit *locations*, never values) |
 | **SCA** | grype / syft | the dependency CVE checks (from the SBOM) |
 | **Data-flow** | data-flow | the source→sink paths to trace (stores/fields → tools → egress) |
@@ -59,7 +61,9 @@ Written to `./.asterguard/plan.json` — a list of planned checks across the sta
   "scope":  { "mode": "full|diff", "paths": […] },
   "checks": [
     { "type":"sast",     "collector":"semgrep", "rules":[…], "weakness_ids":[…], "targets":[…] },
+    { "type":"api_spec", "collector":"spectral","specs":[…], "ruleset":".spectral.yaml", "weakness_ids":[…] },
     { "type":"iac",      "collector":"kics",    "policies":[…], "weakness_ids":[…] },
+    { "type":"container","collector":"hadolint","targets":["Dockerfile*"], "weakness_ids":[…] },
     { "type":"secrets",  "collector":"trufflehog", "weakness_ids":["hardcoded_secret"] },
     { "type":"sca",      "collector":"grype",   "from":"sbom" },
     { "type":"data_flow","targets":["store:*","data:*"] },
@@ -100,8 +104,9 @@ Written to `./.asterguard/plan.json` — a list of planned checks across the sta
 ## Integration
 
 - **Feeds:** `security-engineer` and `pr-gate` (both run `check-planner` as the planning step).
-- **Standard-tier collectors it plans for:** `local-scan` (SAST/IaC/secrets/AI-BOM), `sca-graph`,
-  `data-flow`, `information-flow`, `weakness-graph`, `dast-generation`, `compliance-auditor`.
+- **Standard-tier collectors it plans for:** `local-scan` (SAST/IaC/Dockerfile/secrets/AI-BOM), `sca-graph`,
+  `data-flow`, `information-flow`, `weakness-graph`, `api-spec-lint`, `dast-generation`, `dast-ffuf`,
+  `compliance-auditor`.
 - **Behavioral follow-on (tier 2):** `behavioral-redteam` → `attacker` ▸ `defender` ▸ `judge` +
   `canary-testing`, targeting the plan's `behavioral_followon.target_paths`.
 - **Pack rules → engine:** the fetched pack threat-rules are evaluated by the scanner's
