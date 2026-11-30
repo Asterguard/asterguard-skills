@@ -1,6 +1,6 @@
 ---
 name: local-scan
-description: Perform a security scan locally — run SAST (code sinks), SCA (SBOM+CVE), IaC, secrets and AI-BOM collectors against a repo path or container image, and bootstrap any missing collector. Produces raw, normalized findings the graph skills consume. Use when a security engineer needs scan results on a repo or image without a hosted scanner.
+description: Perform a security scan locally — run SAST (code sinks), SCA (SBOM+CVE), IaC, Dockerfile, secrets and AI-BOM collectors against a repo path or container image, and bootstrap any missing collector. Produces raw, normalized findings the graph skills consume. Use when a security engineer needs scan results on a repo or image without a hosted scanner.
 ---
 
 # Local Scan
@@ -28,6 +28,7 @@ gap, never aborts the run. "Local" is the whole point — nothing is uploaded.
 | SAST | `semgrep` (registry rulesets) | `semgrep --config p/python --config p/flask --config p/security-audit --config p/secrets --json <path>` | code-level sinks (CWE) |
 | SCA | `grype` (+ `syft` for SBOM) | `syft <target> -o json > sbom.json; grype sbom:sbom.json -o json` | packages + CVEs |
 | IaC | `checkov` | `checkov -d <path> -o json` | misconfigurations |
+| Dockerfile | `hadolint` | `hadolint --format json <Dockerfile>` | Dockerfile misconfigs (DLxxxx) |
 | Secrets | `trufflehog` | `trufflehog filesystem <path> --json` | exposed secrets |
 | AI-BOM | this skill | parse manifests + import graph for models/tools/datasets | AI assets |
 
@@ -45,7 +46,10 @@ gap, never aborts the run. "Local" is the whole point — nothing is uploaded.
   from the weakness graph (the static twin of DAST probes), hand off to `sast-generation` after the
   graph is built.
 - **Image vs repo (low freedom):** for an image ref, run `syft`/`grype` against `registry:<ref>` or
-  a local tarball — no checkout. For a repo, run all four lanes over the working tree.
+  a local tarball — no checkout. For a repo, run the code/config lanes over the working tree.
+- **Dockerfile lane (low freedom):** run `hadolint` on every `Dockerfile*` in the tree (or the image's
+  build context). Map each `DLxxxx`/`SCxxxx` rule to a registry `weakness_id` the same way SAST maps CWE;
+  this is config-adjacent to IaC. Skip when no Dockerfile is present.
 - Normalize every finding to: `{lane, source, title, severity, file|resource, package, version,
   cve_id, weakness_id}` — the exact keys `sca-graph` / `weakness-graph` read.
 - Keep the native collector JSON alongside the normalized file for audit (`./.asterguard/raw/`).
