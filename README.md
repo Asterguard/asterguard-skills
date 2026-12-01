@@ -42,6 +42,8 @@ The skill bodies are plain Markdown against one schema, so any harness that foll
 
 Local collectors (`grype`, `syft`, `checkov`, `trufflehog`, `hadolint`, `spectral`, `ffuf`, `mitmproxy`) are auto-installed by `local-scan`'s bootstrap when a lane needs one — nothing to set up by hand.
 
+**Stuck?** Gateway tools not showing up, 0 skills after install, or need the SAST / DAST / live-harness how-tos → **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**.
+
 ---
 
 ## A worked example (real output)
