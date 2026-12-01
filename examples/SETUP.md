@@ -62,4 +62,8 @@ pipx install checkov                                 # IaC
   the independent canary verifier, enforcement and shared memory. See
   [`docs/MCP_WIRING.md`](../docs/MCP_WIRING.md); tokens are provisioned per organization on request.
 
+New to the connected surface? [`connected-mcp-skills/`](connected-mcp-skills/README.md) is five
+bite-sized runs — one skill, one gateway tool, the real response — to confirm wiring and learn what each
+tool returns. If the tools don't show up, start with [`docs/TROUBLESHOOTING.md`](../docs/TROUBLESHOOTING.md).
+
 Each example labels which numbers come from which mode.
