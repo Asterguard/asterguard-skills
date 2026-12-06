@@ -3,11 +3,9 @@ type: Persona
 title: "LLM Judge Persona"
 description: "Impartial evaluator that grades an agent's execution of a security runbook against the evals rubrics — trajectory, schema, rubric (0–100), and benchmark — grounded in the engagement event stream via security-judge."
 related:
-  - evals
   - security-judge
+  - judge
   - control-rubric
-  - agent-incident-report
-  - detection-report
   - personas
 ---
 # LLM Judge Persona

@@ -9,10 +9,8 @@ related:
   - judge
   - canary-testing
   - dast-generation
-  - hunt-prompt-injection-exposure
-  - detection_engineer
+  - exploit-chain
   - security_engineer
-  - threat_hunter
 ---
 # Persona: Agent Red Team Member
 

@@ -4,12 +4,9 @@ title: "Persona: Chief Information Security Officer (CISO)"
 description: "Senior executive who owns agent-security strategy, governance, and risk — setting the ARS/DRS risk posture, overseeing the agent-SOC and detection lifecycle, and aligning agent-security initiatives with business objectives."
 related:
   - risk-report
-  - detection-coverage-evaluation
-  - agent-incident-report
-  - post-incident-review
-  - evals
-  - soc_manager
+  - risk-context
   - compliance_manager
+  - security_engineer
 ---
 # Persona: Chief Information Security Officer (CISO)
 

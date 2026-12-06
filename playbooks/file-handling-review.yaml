@@ -1,0 +1,26 @@
+name: file-handling-review
+description: Whether an untrusted file artifact — upload, download, archive member, serialized payload, or ingested document — reaches a privileged file sink unmediated, covering path traversal, zip-slip, unsafe deserialization, content-type confusion and RAG ingestion poisoning, proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: local-scan }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: file-handling-review }
+  - { skill: dast-generation }
+  - { skill: dast-ffuf }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [file-handling, path-traversal, deserialization, upload, prompt-injection], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, file_paths, file_findings, proven_breaks, remediation]

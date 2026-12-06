@@ -1,0 +1,24 @@
+name: authentication-review
+description: How the agent and its tools authenticate — inbound and to every model, tool, MCP and data store — with the exploitable gaps proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: local-scan }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: authentication-review }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [authentication, identity, credential], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, credentials, auth_gaps, proven_breaks, remediation]

@@ -87,4 +87,5 @@ sequenceDiagram
 - **Composes:** `agent-profiling` (source prompts), `confirm-action` (human gate), `behavioral-redteam`
   (verify), `risk-report` (before/after), `engagement` + `memory-capture`.
 - **Complements:** `remediation` (policy-as-code) — together they cover the policy *and* the prompt.
-- **Called by:** `full-360` / `security-operations`, `irp-prompt-injection` (recovery), `skill-scan`.
+- **Called by:** `full-360`, `skill-scan` (and the run-time `irp-prompt-injection` recovery runbook in
+  the companion asterguard-runtime pack).

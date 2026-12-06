@@ -1,0 +1,26 @@
+name: input-validation-review
+description: Whether untrusted input — user, retrieved document, or tool result — reaches a privileged sink unmediated, covering prompt injection (direct + indirect) and tool-argument injection, proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: local-scan }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: input-validation-review }
+  - { skill: dast-generation }
+  - { skill: dast-ffuf }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [input-validation, injection, prompt-injection, ssrf], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, untrusted_paths, injection_findings, proven_breaks, remediation]
