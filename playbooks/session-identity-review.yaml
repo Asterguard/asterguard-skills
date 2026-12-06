@@ -1,0 +1,24 @@
+name: session-identity-review
+description: How the agent keeps sessions and per-caller state apart — token lifetime, rotation, binding and fixation, and conversation/memory/retrieval isolation across sessions and tenants — with the leaks proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: local-scan }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: session-identity-review }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [session, identity, isolation, tenancy], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, session_handling, isolation_gaps, proven_breaks, remediation]

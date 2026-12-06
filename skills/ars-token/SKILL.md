@@ -6,10 +6,11 @@ description: Present the organization's per-org scan credential (the ARS token, 
 # ARS Token (per-org scan credential · metering & entitlement)
 
 The **ARS token** is the organization's machine credential for running scans. It is a per-org
-service credential (`asg_…`, scope `scan:run`) presented as the **`X-ARS-Token`** header on every
-connected scan/run/review call. It is what makes a run *attributable* — the gateway authorizes it,
-counts it against the org's entitlement, and writes a metered usage event. Without it, connected
-scan/run endpoints answer `401 invalid or missing X-ARS-Token`.
+service credential (`asg_free_…`, `asg_team_…`, or `asg_ent_…`) presented as the **`X-ARS-Token`**
+header on every connected scan/run/review call. The prefix is a hint; the **plan** is authoritative.
+The gateway resolves the plan to scopes, counts a metered call against the org's quota, and writes
+a usage event. Without it, a metered endpoint answers `401 missing X-ARS-Token`. A context, memory,
+or knowledge read does not need this token.
 
 This is the credential that turns the chain from **offline-local** into **connected + metered + entitled**.
 It is separate from, and complementary to, the MCP gateway's audience-bound **Bearer JWT**: the JWT
@@ -30,8 +31,12 @@ proves *who is calling* the gateway; the ARS token proves *which org's quota the
 - **Metered by construction.** Each connected scan/run/review call the token carries is recorded as a
   usage event attributed to the org (action = the endpoint), and returns an `audit_id`. Usage is
   therefore accountable and billable without any extra bookkeeping in the skills.
-- **Least privilege.** The token carries scope `scan:run` only — it runs scans, it does not administer
-  the org. Rotate it on suspected leak; a rotated token invalidates the old value immediately.
+- **Plan, not a boolean.** `free` covers context and memory. `team` adds scan, test generation,
+  risk scoring, and control mapping, with a monthly `scan:run` quota. `enterprise` adds connectors,
+  enforcement, continuous audit, and offensive scopes. Editing the plan catalog changes those scopes
+  without minting a new token.
+- **Least privilege.** The token is the org's entitlement, not an admin credential. Rotate it on
+  suspected leak; a rotated or revoked `jti` stops resolving.
 - **No secret in the repo (SSOT = the environment/secret store).** The raw token lives only in the
   caller's environment or secret store, never in the plugin, a committed file, or an engagement log.
   This skill reads it, attaches it, and renews it — it never writes the raw value anywhere.
@@ -46,11 +51,18 @@ proves *who is calling* the gateway; the ARS token proves *which org's quota the
 2. **Attach** `X-ARS-Token: <token>` to every connected scan/run/review call — alongside the gateway's
    `Authorization: Bearer <JWT>`. Both headers ride together: the JWT authenticates to the gateway, the
    ARS token meters the scan.
-3. **Renew on 401.** On `401 invalid or missing X-ARS-Token`, renew once and retry: refresh the member
-   JWT and/or re-mint the scan token, then replay the single failed call. If renewal itself fails, stop
-   and tell the user to re-authenticate — do not loop.
-4. **Record the draw.** Append a lightweight metering `note` to the engagement (endpoint, `audit_id`,
-   org) so quota usage is visible in `engagement.context()` — never the raw token.
+3. **Read the plan before a metered call.** The prefix (`asg_free_`, `asg_team_`, `asg_ent_`) names
+   the tier. Context, memory, and knowledge reads proceed with no token. For a scan, test generation,
+   risk score, or control mapping, a `free` token is the wrong tier — say **this needs the team tier**
+   and stop, instead of calling and swallowing the error.
+4. **Renew on 401.** On `401 invalid or missing X-ARS-Token` or `borrowed token`, renew once and
+   retry: refresh the member JWT and/or re-mint the scan token, then replay the single failed call.
+   If renewal itself fails, stop and tell the user to re-authenticate — do not loop.
+5. **Surface the gateway's tier and quota answers.** `403` with `this needs the <tier> tier` means
+   the plan does not include that scope — tell the user that sentence, do not retry. `402` means the
+   scan quota is spent. `403 offensive privilege required` is the offensive token, not this one.
+6. **Record the draw.** Append a lightweight metering `note` to the engagement (endpoint, `audit_id`,
+   org, plan) so quota usage is visible in `engagement.context()` — never the raw token.
 
 ## Practical Guidance
 
@@ -59,7 +71,7 @@ proves *who is calling* the gateway; the ARS token proves *which org's quota the
 - **One org, many harnesses.** The same token value works across Claude Code, Codex, Cursor and CI —
   that is the point: the org's usage compounds and meters in one place.
 - **An expired JWT reads as a missing ARS token.** If connected calls 401 after ~15 minutes of a session,
-  it is almost always the member JWT, not the scan token — refresh the JWT first (step 3).
+  it is almost always the member JWT, not the scan token — refresh the JWT first (step 4).
 - **Never** echo the token to chat, commit it, or write it to `./.asterguard/`. Treat it like any other
   live secret (see the repo's secret-handling rule).
 

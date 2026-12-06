@@ -7,10 +7,7 @@ related:
   - control-rubric
   - evidence-collection
   - audit-report
-  - agent-incident-report
-  - post-incident-review
   - ciso
-  - soc_manager
 ---
 # Persona: Compliance Manager
 

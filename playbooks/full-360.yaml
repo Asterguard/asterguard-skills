@@ -17,6 +17,15 @@ steps:
   - { lens: architecture }
   - { lens: data-exposure }
   - { lens: controls }
+  # Focused review lenses over the built graph — each surfaces its gap class
+  # and hands exploitable ones to the shared red-team below.
+  - { skill: authentication-review }
+  - { skill: access-control-review }
+  - { skill: session-identity-review }
+  - { skill: input-validation-review }
+  - { skill: file-handling-review }
+  - { skill: business-logic-review }
+  - { skill: cryptography-secrets-review }
   - { skill: sast-generation }
   - { skill: dast-generation }
   - { skill: behavioral-redteam }

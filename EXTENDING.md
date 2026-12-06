@@ -4,10 +4,10 @@ AsterGuard is built so you extend **data and configuration, not code**. The skil
 methods, playbooks compose them as data, and the engines read a profile that describes your target.
 This guide lists every extension point — pick the layer that fits what you want to do.
 
-> **The three layers** (from [`docs/RUNBOOK_GUIDELINES.md`](docs/RUNBOOK_GUIDELINES.md)): **atomic
-> skills** (one gateway tool, one job) → **common skills** (reusable multi-step blocks) → **playbooks**
-> (whole workflows). Extend at the layer that matches the change: a new atomic for a new tool, a new
-> playbook to recompose what already exists.
+> **The three layers:** **atomic skills** (one gateway tool, one job) → **common skills** (reusable
+> multi-step blocks) → **playbooks** (whole workflows). Extend at the layer that matches the change: a
+> new atomic for a new tool, a new playbook to recompose what already exists. (The full run-time runbook
+> authoring guide ships in the companion [asterguard-runtime](https://github.com/Asterguard/asterguard-runtime) pack.)
 
 ---
 

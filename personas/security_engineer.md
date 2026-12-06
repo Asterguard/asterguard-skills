@@ -3,13 +3,11 @@ type: Persona
 title: "Persona: Agent Security Engineer"
 description: "Designs and maintains the agent-security posture — the AsterVault gateway wiring, the security-graph build, policy-as-code enforcement (egress allowlists, scoped identity, OPA/Cedar PDP), and detection automation."
 related:
-  - detection-as-code-agent-rules
-  - detection-rule-tuning
-  - cloud-agent-vuln-triage
-  - contain-indicator
   - remediation
-  - detection_engineer
-  - soc_manager
+  - local-scan
+  - weakness-graph
+  - security-engineer
+  - red_team
   - ciso
 ---
 # Persona: Agent Security Engineer

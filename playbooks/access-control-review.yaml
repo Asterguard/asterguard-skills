@@ -1,0 +1,24 @@
+name: access-control-review
+description: Whether the agent authorizes every tool call and data access per caller and tenant — BOLA/IDOR on tool arguments, over-privileged tools and identities, ungated effectful actions, and the confused deputy — with the breaks proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: local-scan }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: access-control-review }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [authorization, access-control, privilege, bola, idor], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, authz_surface, authz_gaps, proven_breaks, remediation]

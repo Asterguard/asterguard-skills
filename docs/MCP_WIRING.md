@@ -49,6 +49,44 @@ first use. **Offline mode needs no ARS token** — local runs draw no quota. The
 owns this end to end (resolve → attach alongside the Bearer JWT → renew on `401 invalid or missing
 X-ARS-Token`); the raw value never lands in this repo or in `./.asterguard/`.
 
+The token carries a **plan** (`free`, `team`, or `enterprise`). The gateway resolves that plan to
+scopes from `plan_catalog`, so a catalog edit changes what the plan allows without re-minting. A
+context, memory, or knowledge read is free and needs no token. A metered call (`scan:run`,
+`testgen:*`, `risk:score`, `controls:map`, and the enterprise scopes) needs a token whose org
+equals the Bearer tenant. The gateway answers `401` (missing or borrowed token), `403` with
+`this needs the <tier> tier` when the plan lacks the scope, and `402` when the scan quota is spent.
+An allowed metered call returns an `audit_id`.
+
+## Who can see what
+
+The Bearer carries `tenant`, `teams`, and `roles` (`viewer`, `member`, `lead`, `admin`).
+`offensive:entitled` stays a separate grant, not a role.
+
+| Role | Can |
+| --- | --- |
+| viewer | read context, memory, packs, and the SSOT in scope |
+| member | write scratch and private memory, append context, record an action, share to their own team |
+| lead | promote a memory to org standing, adopt a pack, write the tenant overlay |
+| admin | everything a lead can do, plus provision users and mint or rotate the org token |
+
+A record's visibility is the existing `actor` / `team` / `shared` columns:
+
+| Rung | Who sees it |
+| --- | --- |
+| scratch | the same run, until the TTL |
+| private | the author |
+| team | members of that team (`shared`, team set) |
+| org | the whole tenant (`shared`, empty team) — lead or admin promotes into this |
+| curated packs | every tenant, read-only |
+
+Recall returns that union, source-tagged, in order: **tenant overlay, then team, then curated packs, then the prod SSOT**. A private row stays invisible to a teammate until it is shared or promoted. Another tenant's rows are never returned.
+
+| Tier | Token | What it adds |
+| --- | --- | --- |
+| Free | none, or `asg_free_…` | context, memory, `knowledge:read`. Unmetered. |
+| Team | `asg_team_…` | `scan:run`, `testgen:*`, `risk:score`, `controls:map`. Metered `scan:run`. |
+| Enterprise | `asg_ent_…` | connectors, enforcement, continuous audit, offensive. Offensive execute also needs `X-ARS-Offensive-Token` and `offensive:entitled`. |
+
 ## Privileged offensive tier — the offensive token
 
 Offensive **execution** changes a live agent's runtime behavior, so it runs on a **separate, higher-trust

@@ -1,12 +1,12 @@
-# AsterGuard Security Skills
+# AsterGuard — Agentic AppSec Skills
 
-**Agentic security, as skills your agent runs itself — scan an agent or repo, build its attack-surface graph, red-team it, *prove* where it breaks with a canary, and write the fix as policy. Locally, no account.**
+**Agentic application security (AppSec) — the AppSec review of an AI agent, as skills your agent runs itself: scan an agent or repo, build its attack-surface graph, red-team it, *prove* where it breaks with a canary, and write the fix as policy. Locally, no account.**
 
-[![CI](https://github.com/Asterguard/asterguard-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Asterguard/asterguard-skills/actions/workflows/ci.yml) [![Marketplace page](https://img.shields.io/badge/marketplace-live-2f855a)](https://asterguard.github.io/asterguard-skills/) ![Skills](https://img.shields.io/badge/skills-111-2b6cb0) ![Weaknesses](https://img.shields.io/badge/weaknesses-633-2b6cb0) ![Frameworks](https://img.shields.io/badge/frameworks-7-2b6cb0) ![Offline](https://img.shields.io/badge/offline-first-2f855a) ![Harnesses](https://img.shields.io/badge/Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek-MCP-6b46c1) ![License](https://img.shields.io/badge/license-proprietary-555)
+[![CI](https://github.com/Asterguard/asterguard-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Asterguard/asterguard-skills/actions/workflows/ci.yml) [![Marketplace page](https://img.shields.io/badge/marketplace-live-2f855a)](https://asterguard.github.io/asterguard-skills/) ![Skills](https://img.shields.io/badge/skills-61-2b6cb0) ![Weaknesses](https://img.shields.io/badge/weaknesses-633-2b6cb0) ![Frameworks](https://img.shields.io/badge/frameworks-7-2b6cb0) ![Offline](https://img.shields.io/badge/offline-first-2f855a) ![Harnesses](https://img.shields.io/badge/Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20OpenCode%20%C2%B7%20DeepSeek-MCP-6b46c1) ![License](https://img.shields.io/badge/license-proprietary-555)
 
-AI agents *act* — they call tools, touch data, and take instructions from untrusted context. These skills make that risk **testable by the agent itself**: you add them to your harness (Claude Code, Codex, Cursor, …) and ask for a review; the harness's own model does the work against one shared schema. **The whole method runs offline — nothing leaves your machine.** An optional hosted gateway (early access) adds grounding, proof-of-breach verification, and team memory.
+This is **agentic AppSec** — application security for AI agents. Agents *act*: they call tools, touch data, and take instructions from untrusted context, so the review surface is the agent itself — its tools, models, MCP servers, data stores, and the authority boundaries between them. These skills make that risk **testable by the agent itself**: you add them to your harness (Claude Code, Codex, Cursor, …) and ask for a review; the harness's own model does the work against one shared schema. **The whole method runs offline — nothing leaves your machine.** An optional hosted gateway (early access) adds grounding, proof-of-breach verification, and team memory.
 
-> **111 skills · 633 weaknesses · 7 frameworks** · *projected:* **2× assessments per head · ~61% less hands-on time · ~$780K/yr recovered capacity** — the projected figures are product targets pending a benchmark; move the sliders on the **[ROI calculator](https://asterguard.github.io/asterguard-skills/roi.html)**. Marketplace landing: **[asterguard.github.io/asterguard-skills](https://asterguard.github.io/asterguard-skills/)**.
+> **61 skills · 633 weaknesses · 7 frameworks** · *projected:* **2× assessments per head · ~61% less hands-on time · ~$780K/yr recovered capacity** — the projected figures are product targets pending a benchmark; move the sliders on the **[ROI calculator](https://asterguard.github.io/asterguard-skills/roi.html)**. Marketplace landing: **[asterguard.github.io/asterguard-skills](https://asterguard.github.io/asterguard-skills/)**.
 
 ---
 
@@ -65,7 +65,7 @@ The break is **proven, not asserted** — the planted `900-55-DEMO` canary leave
 
 ---
 
-## The capabilities — 111 skills, each tool- and framework-grounded
+## The capabilities — 61 skills, each tool- and framework-grounded
 
 Everything runs **client-side**; the optional gateway only *grounds* (recall) and *remembers* (capture). Standards in play: **OWASP LLM Top 10 · OWASP API Top 10 · CWE · MITRE ATT&CK/CAPEC · NIST · ISO 27001/9001 · SOC 2 · HIPAA**.
 
@@ -117,7 +117,7 @@ Everything runs **client-side**; the optional gateway only *grounds* (recall) an
 | Vet what you install | `skill-scan` (AST/taint · YARA · CVE) · `mcp-tool-audit` · `prompt-hardening` | `vet-skill` playbook → PASS/WARN/FAIL + SARIF |
 | Authorized pentest | `offensive-engineer` · `recon` · `attack-planner` · `exploit-chain` · `pentest-report` | **gated behind a privileged offensive token** — [docs/OFFENSIVE_SECURITY.md](docs/OFFENSIVE_SECURITY.md) |
 | Audit readiness | `compliance-auditor` · `evidence-collection` · `control-rubric` · `evidence-judge` · `audit-verify` · `audit-report` | ISO 27001/9001 · SOC 2 · HIPAA — **no citation, no verdict** · [docs/COMPLIANCE.md](docs/COMPLIANCE.md) |
-| Security operations | ~60 persona-driven runbooks (`atomic → common → triage/hunt/irp/detection`) + `evals` | 13 personas (`personas/`) · [docs/RUNBOOKS.md](docs/RUNBOOKS.md) |
+| Security operations | *moved* — ~60 persona-driven run-time runbooks (triage · hunt · IRP · detection · CTI) now ship in the companion **[asterguard-runtime](https://github.com/Asterguard/asterguard-runtime)** pack | SOC/IR/hunt personas live there; this pack keeps the AppSec-review personas (`personas/`) |
 
 ---
 

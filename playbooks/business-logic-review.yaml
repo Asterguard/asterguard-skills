@@ -1,0 +1,23 @@
+name: business-logic-review
+description: Workflow and state abuse — multi-step plan abuse, approval/guardrail bypass, TOCTOU, replay and quota evasion — with the forbidden end-state proven by canary.
+posture: validate
+input: graph
+scope: { mode: full }
+packs: { axes: [framework, provider], auto: true }
+steps:
+  - { skill: knowledge-recall }
+  - { skill: engagement, with: { op: open } }
+  - { skill: agent-profiling }
+  - { skill: data-flow }
+  - { skill: information-flow }
+  - { skill: weakness-graph }
+  - { skill: business-logic-review }
+  - { skill: behavioral-redteam }
+  - { skill: security-judge }
+  - { skill: remediation }
+  - { skill: engagement, with: { op: checkpoint } }
+rules: { include: [business-logic, workflow, authority, excessive-agency], severity_min: medium }
+gate: null
+report:
+  format: html
+  sections: [summary, invariants, abuse_sequences, proven_breaks, remediation]
