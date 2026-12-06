@@ -1,0 +1,9 @@
+# AsterGuard — agenticrisklabs.io
+# Pre-launch: the site is gated. Disallow crawling until public launch, then flip to allow.
+User-agent: *
+Disallow: /
+
+# At launch, replace the two lines above with:
+#   User-agent: *
+#   Disallow:
+#   Sitemap: https://agenticrisklabs.io/sitemap.xml

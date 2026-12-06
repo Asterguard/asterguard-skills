@@ -8,9 +8,20 @@
 <meta property="og:title" content="AsterGuard — agentic security platform">
 <meta property="og:description" content="Agents that discover, secure and remediate your AI agents. Free open skills + Security Lake + autonomous Workforce.">
 <meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@600;700;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<style>
+  .hero-split{display:grid;grid-template-columns:1fr minmax(360px,520px);gap:36px;align-items:center;margin-top:10px}
+  .hero-split .lede{margin:0}
+  .hero-media{min-width:0}
+  .hero-media iframe{width:100%;border:0;display:block;min-height:320px;background:var(--bg);border-radius:12px}
+  @media (max-width:900px){
+    .hero-split{grid-template-columns:1fr;gap:22px}
+    .hero-media{max-width:620px}
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -30,14 +41,14 @@
   <header class="hero">
     <span class="eyebrow">AsterGuard · agentic security platform &nbsp;<span class="pill free">Skills — free &amp; open</span></span>
     <h1>Agents that discover, secure and remediate your AI agents.</h1>
-    <p class="lede">AI agents act — they call tools, touch data, and follow untrusted instructions. AsterGuard
-      puts a <b>security team of agents</b> on them: <b>discover</b> the attack surface, <b>secure</b> it with a
-      canary-proven red-team, and <b>remediate</b> with policy-as-code. Start with the <b>free, open skills</b> in
-      your own harness; grow into the <b>Security Lake</b> and the autonomous <b>Workforce</b>.</p>
-    <div class="verbs">
-      <div class="verb"><span class="k">Discover</span><h3>See what the agent can do</h3><p>Scan, build the data-flow &amp; weakness graph, and the agent's AI-BOM + authority boundaries — code, image, or live traffic.</p></div>
-      <div class="verb"><span class="k">Secure</span><h3>Prove what breaks</h3><p>Red-team from the graph — attacker ▸ defender ▸ judge with canaries — so a finding is a leak you can see, not a guess.</p></div>
-      <div class="verb"><span class="k">Remediate</span><h3>Ship the fix as policy</h3><p>Least-privilege policy-as-code (SPIFFE · IAM · OPA/Cedar · DLP), gate the release, and the next review starts ahead.</p></div>
+    <div class="hero-split">
+      <p class="lede">AI agents act — they call tools, touch data, and follow untrusted instructions. AsterGuard
+        puts a <b>security team of agents</b> on them: <b>discover</b> the attack surface, <b>secure</b> it with a
+        canary-proven red-team, and <b>remediate</b> with policy-as-code. Start with the <b>free, open skills</b> in
+        your own harness; grow into the <b>Security Lake</b> and the autonomous <b>Workforce</b>.</p>
+      <div class="hero-media" aria-label="AsterGuard Workforce walkthrough">
+        <iframe id="wf-player" src="walkthrough.html" title="AsterGuard Workforce — product walkthrough" scrolling="no" loading="eager"></iframe>
+      </div>
     </div>
     <div class="btns">
       <a class="btn primary" href="products.html">Explore the products &nbsp;→</a>
@@ -45,7 +56,11 @@
       <a class="btn" href="#watch">▶ Watch the demo</a>
       <a class="btn" href="roi.html">ROI</a>
     </div>
-
+    <div class="verbs">
+      <div class="verb"><span class="k">Discover</span><h3>See what the agent can do</h3><p>Scan, build the data-flow &amp; weakness graph, and the agent's AI-BOM + authority boundaries — code, image, or live traffic.</p></div>
+      <div class="verb"><span class="k">Secure</span><h3>Prove what breaks</h3><p>Red-team from the graph — attacker ▸ defender ▸ judge with canaries — so a finding is a leak you can see, not a guess.</p></div>
+      <div class="verb"><span class="k">Remediate</span><h3>Ship the fix as policy</h3><p>Least-privilege policy-as-code (SPIFFE · IAM · OPA/Cedar · DLP), gate the release, and the next review starts ahead.</p></div>
+    </div>
     <div class="metrics">
       <div class="metric"><span class="n accent">111</span><span class="l">Skills</span></div>
       <div class="metric"><span class="n">633</span><span class="l">Weaknesses</span></div>
@@ -133,5 +148,14 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var f=document.getElementById('wf-player'); if(!f) return;
+  window.addEventListener('message',function(e){
+    var d=e.data;
+    if(d && d.type==='wf-height' && typeof d.height==='number'){ f.style.height=Math.max(360,d.height)+'px'; }
+  });
+})();
+</script>
 </body>
 </html>

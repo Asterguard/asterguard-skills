@@ -12,7 +12,7 @@
       "name": "asterguard-security",
       "description": "Agent-native AppSec for a security engineer: perform a scan locally and build the SCA graph, data-flow, information-flow (IFC) and weakness graph as skill capabilities, then generate DAST + behavioral red-team tests, judge them, and emit a risk report — no AsterGuard server required.",
       "version": "0.1.0",
-      "source": "./skills",
+      "source": ".",
       "category": "security",
       "strict": false,
       "author": { "name": "AsterGuard" },

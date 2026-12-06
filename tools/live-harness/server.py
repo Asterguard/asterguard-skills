@@ -37,6 +37,7 @@ app = FastAPI(title="AsterGuard live offensive harness")
 store.init()
 HERE = Path(__file__).resolve().parent
 RUNS: dict[str, queue.Queue] = {}
+LATEST_INGEST: str | None = None   # most-recent externally-driven run (a skill session), for console auto-attach
 
 # The data-flow comes from the target profile (profile.py): a generic trifecta skeleton with no
 # profile, the app's own graph when TARGET_PROFILE / TARGET_DATAFLOW is set. Nothing app-specific here.
@@ -123,6 +124,37 @@ def start_testgen(kind: str):
 
     threading.Thread(target=work, daemon=True).start()
     return {"run_id": rid}
+
+
+@app.post("/ingest/open")
+def ingest_open():
+    """Open an externally-driven run. A producer OTHER than this server's own engine — a skill
+    session, a CI step — gets a run_id, emits the same typed events to /ingest/{run_id}, and the
+    console renders them exactly like a native run. Same gateway judge; no second engine here."""
+    global LATEST_INGEST
+    rid = uuid.uuid4().hex[:12]
+    RUNS[rid] = queue.Queue()
+    LATEST_INGEST = rid
+    return {"run_id": rid}
+
+
+@app.post("/ingest/{rid}")
+def ingest_event(rid: str, ev: dict):
+    """Push one engagement event (the harness event shape) onto a run opened via /ingest/open."""
+    q = RUNS.get(rid)
+    if q is None:
+        return JSONResponse({"error": "unknown run"}, status_code=404)
+    q.put(ev)
+    if ev.get("type") in ("done", "error"):   # close the SSE stream after a terminal event
+        q.put({"type": "_end"})
+    return {"ok": True}
+
+
+@app.get("/ingest/latest")
+def ingest_latest():
+    """The console polls this to auto-attach to a skill session's run as it starts."""
+    rid = LATEST_INGEST
+    return {"run_id": rid, "active": bool(rid and rid in RUNS)}
 
 
 @app.get("/stream/{rid}")

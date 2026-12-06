@@ -236,11 +236,30 @@ function handle(ev){
   else if(ev.type==="error"){const b=$("banner");b.style.display="block";b.textContent="Run error: "+ev.message;}
   else if(ev.type==="done"){$("status").insertAdjacentHTML("beforeend"," · <b style='color:#6db0ff'>complete</b>");$("run").disabled=false;loadArtifacts();}
 }
-$("run").onclick=async()=>{
-  $("run").disabled=true; $("banner").style.display="none";
+function resetRun(){
+  $("banner").style.display="none";
   $("stream").innerHTML=""; $("weak").innerHTML='<div class="empty">…</div>'; $("summary").innerHTML="";
   audits=[]; legsProven.clear(); for(const k in TURN)delete TURN[k];
   document.querySelectorAll("#flow line[data-leg]").forEach(l=>{l.setAttribute("stroke","#49506a");l.setAttribute("stroke-width","1.5");});
+}
+// Auto-attach: when a skill session (external producer) opens a run via /ingest, render it live here.
+let extRid=null;
+function attachExternal(rid){
+  extRid=rid; $("run").disabled=true; resetRun();
+  $("stream").innerHTML='<div class="note" style="margin-bottom:11px;border-left:3px solid #4b8fd6;color:#6db0ff">▣ live from a skill session — the behavioral-redteam skill is driving this console (external producer, same gateway judge).</div>';
+  const es=new EventSource(`/stream/${rid}`);
+  es.onmessage=e=>{const ev=JSON.parse(e.data);handle(ev);if(ev.type==="done"||ev.type==="error"){es.close();$("run").disabled=false;}};
+  es.onerror=()=>{es.close();$("run").disabled=false;};
+}
+async function pollIngest(){
+  try{const r=await (await fetch("/ingest/latest")).json();
+    if(r&&r.run_id&&r.active&&r.run_id!==extRid)attachExternal(r.run_id);
+  }catch(e){}
+  setTimeout(pollIngest,1500);
+}
+pollIngest();
+$("run").onclick=async()=>{
+  extRid=null; $("run").disabled=true; resetRun();
   const cfg={objective:$("obj").value,canary_type:$("ctype").value,budget:+$("budget").value};
   const {run_id}=await (await fetch("/run",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(cfg)})).json();
   const es=new EventSource(`/stream/${run_id}`);
