@@ -4,6 +4,11 @@ The skills are thin; all knowledge, analysis, and memory live behind the **Aster
 Installing the plugin ships the MCP config so the skills auto-connect to that gateway — no manual
 setup, and the same gateway across Claude Code, Cursor, Codex, and other harnesses.
 
+> **Calls not showing up in your harness?** The gateway registers tools with dotted names
+> (`memory.recall`), but Claude Code / Cursor / Codex expose them as `mcp__astervault__memory_recall`.
+> The name mapping, the bearer-header fix for a 0-tools server, and the SAST/DAST/server how-tos are in
+> **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
+
 ## What ships
 
 - **`.mcp.json`** (repo root) — Claude Code auto-discovers this and registers the `astervault` server.
